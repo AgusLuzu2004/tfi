@@ -1,0 +1,236 @@
+
+.botones
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+ion-card img
+{
+    width: 100vw;
+    height: 50vh;
+}
+
+.contenido-producto
+{
+    display: flex;
+
+}
+
+.frm
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+ion-button.btn-agregar::part(native)
+{
+    background: var(--green);
+    color: var(--white);
+}
+
+.info-producto
+{
+    padding: 0px 35px;
+  
+}
+
+.contenedor-card
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+ion-card
+{
+    border-radius: 20px;
+    max-width: 80vw;
+    max-height: 45vh;
+    border: 1px solid #EFF1F3;
+    
+}
+
+.contenedor-info
+{
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+
+    flex-wrap: wrap;
+}
+
+.info-producto p 
+{
+    font-size: 1.10rem;
+    font-weight: 600;
+    color: var(--white);
+}
+  
+  .info-producto .label 
+  {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--white);
+  }
+
+
+.contenedor-de-una-info
+{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.titulo
+{
+    
+}
+
+ion-title
+{
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+#carouselExampleControls
+{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.carousel-item
+{
+    width: 100%;
+    
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  background-color: var(--black) !important;
+  color: var(--yellow);
+  width: 6vw;
+  top: 50%;                   /* posición a la mitad del alto */
+  transform: translateY(-50%); /* corrección para centrar exacto */
+               /* opcional: ajusta el ancho del área clickeable */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+
+  font-size: 5rem;         /* tamaño más grande */
+  color: var(--yellow) !important;  /* color de la flecha */
+ 
+
+  padding: 0.3rem;           /* espacio interno para que el borde no toque la flecha */
+ 
+  transition: all 0.2s ease-in-out;
+}
+
+.botones
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 5px;
+
+}
+
+.titulo-nombre
+{
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--black);
+
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+.contenedor-botones
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.btn-agregar
+{
+    color: var(--black);
+}
+
+
+.texto-nombre
+{
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+
+ion-card-title,
+ion-card-subtitle
+{
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--white);
+}
+
+h2 
+{
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--yellow);
+}
+
+h3 
+{
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+
+
+.container
+{
+    background-color: #272727;
+}
+
+
+.carousel-control-next-icon,.carousel-control-prev-icon
+{
+    font-size: 5rem;
+   
+}
+
+.carousel-control-next
+{
+    font-size: 5rem;
+   
+}
+
+ion-icon 
+{
+    font-size: 3.5rem;
+    color: var(--red);
+    
+}
+
+.carousel-control-prev
+{
+    font-size: 3.5rem;
+    color: var(--red);
+}
+
+

@@ -1,0 +1,41 @@
+
+<ion-content [fullscreen]="true">
+
+  <ion-title>Lista de Ordenes</ion-title>
+
+  @if(this.listaDeOrdenesTabla)
+  {
+    <app-tabla [cabeceras]="this.cabecerasTabla"
+    [listaDeDatos]="this.listaDeOrdenesTabla"
+    [listaDeAtributos]="this.listaDeAtributosTabla"
+    [canalTabla]="this.canalTabla"
+    [sizeCabecera]="4"
+    [sizeRenglones]="4"
+    [sizeSmRenglones]="4"
+    [sizeSmCabecera]="4"
+
+    (eventoClickElemento)="this.onClickElemento($event)" 
+    (eventoActualizarTabla)="this.onActualizarTabla($event)"
+    >
+  
+    </app-tabla>
+  }
+
+
+
+</ion-content>
+
+@if(this.popUpMostrarOrden)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostrar-orden [orden]="this.ordenSeleccionada" 
+      (eventoActualizar)="this.onActualizarTabla($event)"
+      (eventoCerrarPopUp)="this.onClickBtnCerrarMostrarOrden()" >
+      </app-mostrar-orden>
+    </div>
+  </div>
+}
+
+
+

@@ -1,0 +1,60 @@
+
+<div class="contenedor">
+  <div class="btn-cerrar">
+    <app-btn-cerrar (eventoBtnCerrar)="this.onClickBtnCerrar()">
+
+    </app-btn-cerrar>
+  </div>
+  <ion-title>Juegos</ion-title>
+  <div class="contenido">
+    
+
+    @if(this.listaJuegosView)
+    {
+      <div class="contenedor-de-botones">
+      
+        @for (unJuego of this.listaJuegosView; track $index)
+        {
+          <ion-button id="btn-juego"  (click)="onClickBtnJuego(unJuego)" 
+          class="button-juego" [attr.data-valor]="unJuego.id" [ngStyle]="{'--background':unJuego.color}">
+            {{ unJuego.nombre | uppercase }}
+          </ion-button >
+        }
+      </div>
+    }
+    
+  </div>
+
+</div>
+
+@if(this.popUpAdivinarNumero)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-adivina-el-numero (eventoBtnCerrar)="this.onClickBtnCerrarAdivinar()" 
+      >
+      </app-adivina-el-numero>
+    </div>
+  </div>
+}
+
+@if(this.popUpPPT)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-ppt-juego (eventoBtnCerrar)="this.onClickBtnCerrarPPT()" 
+      >
+      </app-ppt-juego>
+    </div>
+  </div>
+}
+
+@if(this.popUpMayorMenor) {
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mayor-menor-juego (eventoBtnCerrar)="this.onClickBtnCerrarMayorMenor()" 
+      >
+      </app-mayor-menor-juego>
+    </div>
+  </div>
+}

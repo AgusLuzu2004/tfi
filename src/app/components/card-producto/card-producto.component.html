@@ -1,0 +1,30 @@
+<ion-card  #card >
+  <ion-card-header>
+    <div [id]="this.idCarrusell" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        @for (unaImagen of this.listaDeImages; track $index) 
+        {
+          <div class="carousel-item" [class.active]="$index == 0 " >
+            <img [src]="unaImagen.fotoUrl" class="d-block w-100" alt="..." #carouselItem (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+          </div>
+        }
+      </div>
+      <button #prevBtn class="carousel-control-prev" type="button" [attr.data-bs-target]="this.attDataBsTarget" data-bs-slide="prev">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button #nextBtn class="carousel-control-next" type="button" [attr.data-bs-target]="this.attDataBsTarget" data-bs-slide="next">
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-card-title>{{producto?.nombre | titlecase}}</ion-card-title>
+    <h2>{{producto?.precio | currency:'$':true}}</h2>
+  </ion-card-content>
+  <ion-button (click)="this.OnClickCard()" expand="block" class="btn-ver-producto">
+    Ver Producto
+  </ion-button>
+</ion-card>
+

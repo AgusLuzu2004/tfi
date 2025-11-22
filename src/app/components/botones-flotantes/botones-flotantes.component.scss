@@ -1,0 +1,82 @@
+
+ion-fab-button ion-icon
+{
+    font-size: 2.3rem;
+    font-weight: 700;
+   --color: var(--black);
+
+}
+
+ion-fab-button 
+{
+    margin: 10px;
+    margin-bottom: 30px;
+
+}
+
+ion-fab-button#btnCamara
+{
+    --background: var(--blue);
+}
+
+ion-fab-button#btn-cerrar-session
+{
+    --background: var(--red);
+    --color: var(--white);
+}
+
+/* Distribución de colores por ID */
+
+  
+ion-fab-button#btnQr {
+    --background: var(--green);
+  }
+
+  ion-fab-button#btn-descargar {
+    --background: var(--green);
+  }
+  
+  ion-fab-button#btnAccesoUsuarios {
+    --background: var(--green);
+  }
+  ion-fab-button#btn-delivery {
+    --background: var(--green-nature);
+  }
+
+  ion-fab-button#btn-alta-reserva {
+    --background: var(--blue);
+   }
+  
+  ion-fab-button#btnCrear {
+    --background: var(--blue);
+    --color: var(--white);
+  }
+  
+  ion-fab-button#btnGaleria {
+    --background: var(--red);
+  }
+  
+  ion-fab-button#btnEncuesta {
+    --background: var(--green);
+  }
+  
+  ion-fab-button#btnOrden {
+    --background: var(--yellow);
+  }
+  
+  ion-fab-button#btnListaPedidos {
+    --background: var(--blue);
+  }
+  
+  ion-fab-button#btnAccesoJuegos {
+    --background: var(--red);
+  }
+
+  ion-fab-button#btnAccesoChat {
+    --background: var(--red-bright);
+  }
+
+  ion-fab-button#btnBack 
+  {
+    --background: var(--yellow);
+  }

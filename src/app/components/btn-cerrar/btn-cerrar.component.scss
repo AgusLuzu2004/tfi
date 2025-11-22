@@ -1,0 +1,14 @@
+.contenedor-btn-cerrar
+{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    align-content: center;
+}
+
+ion-icon.btn-cerrar
+{
+    color: var(--red);
+    font-size: 2.5rem;
+    cursor: pointer;
+}

@@ -1,0 +1,84 @@
+ion-content {
+    --background: #8D6E63;
+    color:#FAF9F6;
+    display: flex;    
+    flex-direction: column;
+    justify-content: space-between;
+    
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;         
+    box-sizing: border-box;
+    padding: 10px 0;
+}
+
+
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1; 
+}
+
+.welcome-text {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-family: 'Montserrat', sans-serif;
+  text-justify: auto;
+}
+
+
+
+.icon-image
+{
+    width: 55vw;
+    margin: 15px;
+}
+
+.contenedor-descripcion
+{
+    display: flex;
+    text-align: center;
+    font-family: var(--font-family);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--white);
+    margin: 10px;
+    flex-direction: column;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.titulo-inicio {
+  // font-size: 2rem;
+  margin-top: 30px;
+}
+
+ion-button.logout-button {
+    --background: #E63946;
+    color: #FAF9F6;
+    --border-radius: 36px;
+    font-family: 'Montserrat', sans-serif;
+    margin: 15px;
+    width: 90vw;
+    height: 7vh;
+}
+
+.home-container
+{
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+    align-items: center;
+    text-align: center;
+    margin-top: 5vw;
+}
+
+.restaurant-name
+{
+    font-size: 1.6rem;
+}
+

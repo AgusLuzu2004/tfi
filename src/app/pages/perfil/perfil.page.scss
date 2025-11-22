@@ -1,0 +1,213 @@
+ion-content {
+  display: flex;
+  justify-content: center; /* centra vertical */
+  align-items: center;    /* centra horizontal */
+  text-align: center;
+}
+
+.perfil-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+ion-list
+{
+  --background:var(--brown);
+  --color: ;
+  --ion-background-color:var(--brown);
+  --ion-item-background:var(--brown);
+}
+
+
+.user-foto
+{
+  width: 30vw;
+  height: 30vw;
+
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+img
+{
+  object-fit: cover;
+  width: 150px;
+  height: 150px;
+}
+
+ion-avatar img {
+  object-fit: cover;
+ 
+  width: 100%;
+  height: 100%;
+}
+
+.user-info
+{
+  font-weight: 600;
+}
+
+
+
+
+
+ion-button#btn-desavilitar::part(native) {
+    background-color: var(--red-bright) !important;
+    color: var(--white) !important;
+  }
+
+ion-button#btn-activar::part(native) {
+    background-color: var(--green);
+    color: var(--white);
+  }
+ion-button#btn-asignar-mesa::part(native) {
+    background-color: var(--yellow);
+    color: var(--black);
+  }
+
+.user-foto
+{
+    text-align: center;   
+}
+
+.card-header,.contenedor
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;     
+    text-align: center;   
+}
+
+#btn-descargar-excel,#btn-descargar-logs
+{
+    background-color: var(--amarillo);
+    color: var(--negro);
+}
+
+#btn-ingresos
+{
+    background-color: var(--azul);
+    color: var(--negro);
+}
+
+
+
+
+.info-usuario
+{
+    font-size: 1.2rem;
+}
+
+
+
+.card-body ul,.contenedor-de-item 
+{
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    font-size: 1.0rem;
+}
+
+.info
+{
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+
+
+
+
+
+
+.botones 
+{
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+
+.card-body .title
+{
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin: 2px 5px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    color: var(--yellow) !important;
+   
+}
+
+.card-body .info 
+{
+  color: var(--white);
+  
+}
+
+.card-body ul,.contenedor-de-item 
+{
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+   
+    font-size: 1.0rem;
+
+}
+
+.card-body ul li
+{
+  
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--brown);
+    width: 100vw;
+    height: 9vh;
+
+
+}
+
+.card-body ul
+{
+
+ 
+  color: var(--yellow);
+  border-radius: 10px;
+  padding: 0rem;
+}
+
+ion-button.logout-button::part(native) 
+{
+  background: var(--red-bright);
+  color: var(--white);
+}
+
+.card-conteiner
+{
+  display: flex;
+  width: 100vw;
+  height: 80vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 90px;
+  border-radius: 10px;
+  background-color: var(--black);
+  color: var(--white);
+  padding: 2rem;
+
+}

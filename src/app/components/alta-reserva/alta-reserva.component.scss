@@ -1,0 +1,103 @@
+.contenedor
+{
+    width: 96vw;
+    border-radius: 20px;
+    height: 92vh;
+    padding: 0.80rem;
+ 
+    background-color: var(--black);
+    color: var(--white);
+}
+
+.contenido form
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+ion-button
+{
+    --background: var(--red);
+    width: 90vw;
+}
+
+ion-label
+{
+    font-family: var(--font-family);
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+ion-datetime
+{
+    --background: var(--yellow);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--black);
+    border-radius: 20px;
+   
+   
+}
+
+// ion-datetime#picker
+// {
+//     height: 42vh;
+// }
+
+
+  /*
+  * Custom Material Design Datetime Day Parts
+  * -------------------------------------------
+  */
+
+  ion-datetime.md::part(calendar-day active),
+  ion-datetime.md::part(calendar-day active):focus {
+    background-color: var(--green);
+    border-color:  var(--green);
+   
+  }
+
+  ion-datetime.md::part(calendar-day today) {
+    border-color: var(--black);
+  }
+
+  /*
+  * Custom iOS Datetime Day Parts
+  * -------------------------------------------
+  */
+
+  ion-datetime.ios::part(calendar-day active),
+  ion-datetime.ios::part(calendar-day active):focus {
+    background-color: rgb(154 209 98 / 0.2);
+    color: #9ad162;
+  }
+
+  
+ion-datetime#time-picker
+{
+
+ 
+
+    color: var(--white);
+
+    width: 90vw;
+    height: 8vh;
+   
+   
+    --wheel-highlight-border-radius: 48px;
+    --wheel-fade-background-rgb: 245, 235, 247;
+    --fade-background-rgb: 255, 255, 255;
+}
+
+
+ion-datetime::part(calendar-day) {
+    color: var(--black);;
+  }
+
+  ion-datetime::part(calendar-day today) {
+    color: var(--black);;
+  }

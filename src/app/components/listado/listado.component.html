@@ -1,0 +1,41 @@
+
+  <div class="listado">
+    <div class="contenedor-titulo">
+      @if(this.titulo)
+      {
+        <ion-title>
+          {{this.titulo}}
+        </ion-title>
+      }
+    </div>
+  
+    <div class="contendedor-de-opciones">
+      @if(this.buscador)
+      {
+        <!-- <form action="">
+          <ion-searchbar placeholder="Buscar" (ionChange)="this.onBuscar($event)">
+          </ion-searchbar>
+        </form> -->
+      }
+    </div>
+  
+  
+    <div class="contenedor-tabla">
+      <app-tabla [cabeceras]="this.dataColums" 
+      [listaDeDatos]="this.listaTabla" 
+      [listaDeAtributos]="this.listaDeAtributos" 
+      [canalTabla]="this.canalTabla" 
+      [estilosCabecera]="this.estilosCabecera" 
+      [estilosTabla]="this.estilosTabla" 
+      [estilosRenglones]="this.estilosRenglones" 
+      (eventoClickElemento)="this.onClickElementoTabla($event)" 
+      >
+      </app-tabla>
+    </div>
+  </div>
+
+
+ 
+
+  
+

@@ -1,0 +1,12 @@
+
+<div class="contenedor">
+  <app-btn-cerrar (eventoBtnCerrar)="this.onBtnCerrarClick()" >
+  </app-btn-cerrar>
+  
+  <div class="main">
+    <ion-title>Registro Anonimo</ion-title>
+    <app-registro [rol]="this.rol" [btnConfirmarTexto]="'Ingresar'" 
+    (eventoRegistro)="this.onBtnRegistroClick($event)">
+  </app-registro>
+  </div>
+</div>

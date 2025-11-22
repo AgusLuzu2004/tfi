@@ -1,0 +1,201 @@
+
+
+
+<!-- 
+<div  style=" width: 24cm;
+min-height: 27cm;
+max-height: 30cm;
+font-size: 15px; 
+box-sizing: border-box;
+font-family: 'Montserrat', sans-serif;">
+    <div  style="width:100%;border-bottom: 0; font-size: 20px;  border: 1.5px solid #333;
+    padding: 3.5px;  font-weight: bold; text-align: center;">
+        ORIGINAL
+    </div>
+    
+    <div style="position: relative; display: flex; flex-wrap: wrap;">
+        <div style="border-right: 0; width: 50%; display: flex;  flex-wrap: wrap;  border: 1.5px solid #333;
+    padding: 3.5px;">
+            <h3  style="font-size:25px;margin-bottom: 1px;width: 100%; text-align: center;">Restaurante Buen Provecho</h3>
+            <div  style="display: flex; justify-content: center; align-items: center; text-align: center; width: 100%;">
+                <img style="width: 150px;" src="../../../assets/icon/icono-redondo.png" alt="logo">
+            </div>
+            <p style="font-size: 17px;line-height: 1.5;margin-bottom: 0;align-self: flex-end;">
+                <b>Razón Social:</b> Restaurante Buen Provecho
+                <br><b>Domicilio Comercial:</b> Av Mitre 750, Avellaneda
+            </p>
+        </div>
+        <div  style="width: 50%; display: flex;
+    flex-wrap: wrap;  border: 1.5px solid #333;
+    padding: 3.5px;">
+            <div  style="width: 100%;
+            margin-bottom: 50px;
+            display: flex;
+        
+            justify-content: center;
+        
+            align-items: center;">
+                <h3  style="font-size:24px;margin-bottom: 30px; text-align: center;">FACTURA</h3>
+            </div>
+         
+            <p style="font-size: 17px;line-height: 1.5;margin-bottom: 0;">
+                @if(this.factura)
+                {
+                    <b>Punto de Venta: 00001 Comp. Nro: 0000{{this.factura.id}}</b>
+                }
+                <br><b>Fecha de Emisión: {{this.fechaDeOrden | date:'dd-mm-yyyy'}}</b>
+                <br><b>CUIT:</b> 11234567899
+                <br><b>Ingresos Brutos:</b> exento
+                <br><b>Fecha de Inicio de Actividades:</b> {{this.fechaDeOrden | date:'dd-mm-yyyy'}}
+            </p>
+        </div>
+        <div  style="left: 0;
+        right: 0;
+        margin-left: auto;
+        margin-right: auto;
+        width: 75px;
+        position: absolute;
+        top: 1px;
+        background: #fff; 
+        border: 1.5px solid #333;
+        padding: 3.5px;">
+            <h3 style="font-size: 36px; margin:0; text-align: center;">C</h3> 
+        </div>
+    </div>
+    
+    <div  style="margin-top: 1px; display: flex; justify-content: space-around;  border: 1.5px solid #333;
+    padding: 4px; font-size: 17px;">
+        <span><b>Período Facturado Desde:</b> {{this.fechaDeOrden | date:'dd-mm-yyyy'}}</span>
+        <span><b>Hasta:</b> {{this.fechaDeOrden | date:'dd-mm-yyyy'}}</span>
+        <span><b>Fecha de Vto. para el pago:</b> {{this.fechaDeOrden | date:'dd-mm-yyyy'}}</span>
+    </div>
+    
+    <div  style="margin-top: 2px;font-size: 17px;">
+        <div style="margin-bottom: 2px; display: flex;
+            flex-wrap: wrap;  
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            border: 1.5px solid #333;
+            padding: 3.5px;"  >
+            @if(this.usuario)
+            {
+                <span style="margin: 5px 5px;"><b>Apellido y Nombre:</b>{{this.usuario.nombreCompleto | titlecase}}</span>
+            }
+            @if(this.nivelDeSatisfaccion)
+            {
+                <span style="margin: 5px 5px;"><b>Nivel De Satisfacción:</b>{{this.nivelDeSatisfaccion}}</span>
+            }
+            @if (this.orden)
+            {
+                <span style="margin: 5px 5px;"><b>Nro De Orden:</b> {{this.orden.id}}</span>
+            }
+        </div>
+    </div>
+   
+    <table style="margin-top: 5px; border-collapse: collapse; width: 100%; font-size: 17px;" #table>
+        <thead>
+            <th style="border: 1px solid #000; background: #ccc; padding: 5px; text-align: left;" >Código</th>
+            <th style="border: 1px solid #000; background: #ccc; padding: 5px; text-align: left;" >Producto</th>
+            <th style="border: 1px solid #000; background: #ccc; padding: 5px;">Cantidad</th>
+            <th style="border: 1px solid #000; background: #ccc; padding: 5px;">P/U</th>
+            <th style="border: 1px solid #000; background: #ccc; padding: 5px;">Subtotal</th>
+        </thead>
+        <tbody>
+            @if(listaDePedidosView)
+            {
+                @for (item of listaDePedidosView; track $index) 
+                {
+                    <tr>
+                        <td style="padding: 5px; font-size: 16px; text-align: left;">{{$index+1}}</td>
+                        <td style="padding: 5px; font-size: 16px; text-align: left;">{{item.descripcion}}</td>
+                        <td style="padding: 5px; font-size: 16px; text-align: left;">{{item.cantidad}}</td>
+                        <td style="padding: 5px; font-size: 16px; text-align: right;">{{item.precio}}</td>
+                        <td style="padding: 5px; font-size: 16px; text-align: right;">{{item.total}}</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+    
+    <div  style="margin-top: 20px; font-size: 16px;">
+        <div  style=" border: 1.5px solid #333;
+    padding: 3.5px; display: flex; flex-wrap: wrap; justify-content: space-between;">
+            <div style="width:45%;  justify-content: space-between;">
+                <p  style=" font-weight: bold;">Otros tributos:</p>
+                <table style="border-collapse: collapse; width: 100%;">
+                    <thead>
+                        <th style="border: 1px solid #000; background: #ccc; padding: 5px;">Descripción</th>
+                        <th style="border: 1px solid #000; background: #ccc; padding: 5px;">Detalle</th>
+                        <th style="border: 1px solid #000; background: #ccc; padding: 5px; text-align: right;">Alíc</th>
+                        <th style="border: 1px solid #000; background: #ccc; padding: 5px; text-align: right;" >Importe</th>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 5px; font-size: 16px;">Per./Ret. de Impuesto a las Ganancias</td>
+                            <td style="padding: 5px; font-size: 16px;"></td>
+                            <td style="padding: 5px; font-size: 16px;"></td>
+                            <td style="padding: 5px; font-size: 16px; text-align: right;">0,00</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px; font-size: 16px;">Per./Ret. de IVA</td>
+                            <td style="padding: 5px; font-size: 16px;"></td>
+                            <td style="padding: 5px; font-size: 16px;"></td>
+                            <td style="padding: 5px; font-size: 16px; text-align: right;" >0,00</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px; font-size: 16px;">Impuestos Internos</td>
+                            <td style="padding: 5px; font-size: 16px;"></td>
+                            <td style="padding: 5px; font-size: 16px;"></td>
+                            <td style="padding: 5px; font-size: 16px; text-align: right;" >0,00</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px; font-size: 16px;">Impuestos Municipales</td>
+                            <td style="padding: 5px; font-size: 16px;"></td>
+                            <td style="padding: 5px; font-size: 16px;"></td>
+                            <td style="padding: 5px; font-size: 16px; text-align: right;" >0,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="width:45%;margin-top: 40px; font-size: 19px;  border: 1.5px solid #333;
+    padding: 3.5px; display: flex; flex-wrap: wrap;" >
+                <span  style="width:60%; text-align: right;"><b>Subtotal: $</b></span>
+                <span  style="width:40%; text-align: right;"><b>{{this.importeSinDescuentos | currency:'ARS ':'symbol':'1.2-2'}}</b></span>
+                @if(this.tieneDescuentos)
+                {
+                    @for (item of listaDeDescuentosView; track $index) 
+                    {
+                        <span style="width:65%; text-align: right;"><b>Descuento {{item.juego}}:</b></span>
+                        <span style="width:35%; text-align: right;"><b>{{item.porcentaje}}</b></span>
+                    }
+                }
+                <span style="width:60%; text-align: right;"><b>Importe Total: $</b></span>
+                <span style="width:40%; text-align: right;"><b>{{this.importeTotal | currency:'ARS ':'symbol':'1.2-2'}}</b></span>
+            </div>
+            <div style="width:100%; font-size: 30px; text-align: right; display: flex; justify-content: flex-end;">
+                <span><b>Importe Final: $</b></span>
+                <span><b>{{this.importeTotal | currency:'ARS ':'symbol':'1.2-2'}}</b></span>
+            </div>
+        </div>
+        <div  style="margin-top: 20px; position: relative; display: flex;">
+            <div style="padding: 0 20px 20px 20px;width: 150px;">
+                <img src="../../../assets/icon/qr-afip.jpg" style="max-width: 100%;">
+            </div>
+            <div style="padding-left: 10px;width: 60%;">
+                <img src="../../../assets/icon/logo_afip.png" style="max-width:130px">
+                <h4  style=" font-weight: bold;  font-style: italic;">Comprobante Autorizado</h4>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+
+<app-botones-flotantes [btnDescargar]="true" (eventoDescargar)="onClick()" >
+
+</app-botones-flotantes>
+
+

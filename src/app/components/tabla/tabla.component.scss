@@ -1,0 +1,92 @@
+ 
+ .contenedor-tabla
+ {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   gap: 5px;
+   width: 90vw;
+   border-radius: 20px;
+   
+
+ }
+ ion-col
+{
+  display: flex;
+  border: 2px solid var(--brown);
+  border-radius: 2px;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 15px 3px;
+  text-align: center;
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid var(--white);
+
+  white-space: normal; /* permite saltos de línea */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+ion-row 
+{
+  white-space: normal; /* permite saltos de línea */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+
+ion-col.item
+{
+  font-size: 1.15rem;
+  font-weight: 400;
+
+}
+
+ion-col.cabecera
+{
+  color: var(--black);
+  background: var(--yellow);
+  font-size: 1.16rem;
+  font-weight: 600;
+  padding: 20px 3px;
+
+}
+ 
+ion-grid
+{
+  width: 100vw;
+  height: 70vh;
+  max-width: 100vw;
+  max-height: 70vh;
+  overflow: auto;
+  overflow-y: auto;
+  
+}
+
+ion-avatar 
+{
+  width: 100%;
+  height: 35vw;
+  height: auto;
+}
+
+.contenedor-foto
+{
+  width: 100%;
+  border-radius: 10px;
+  padding: 0px;
+}
+
+.contenedor-foto img
+{
+  width: 100%;
+  height: 35vw;
+  border-radius: 10px;
+  object-fit: cover;
+}

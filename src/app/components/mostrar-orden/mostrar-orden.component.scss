@@ -1,0 +1,257 @@
+.user-icon svg
+{
+  width: 30vw;
+  height: 12vw;
+}
+
+
+
+.card-conteiner
+{
+    width: 90vw ;
+    height: 70vh ;
+    padding: 20px;
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.card-body ul 
+{
+  padding: 1rem;
+}
+
+.lista-de-pedidos
+{
+    display: flex;
+    flex-direction: column;
+
+    font-size: 1.0rem;
+}
+
+span.cantidad
+{
+    display: flex;
+    justify-content: end;
+    align-items: end;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+
+
+ion-button#btn-desavilitar::part(native) {
+    background-color: var(--red-bright) !important;
+    color: var(--white) !important;
+  }
+
+ion-button#btn-activar::part(native) {
+    background-color: var(--green);
+    color: var(--white);
+  }
+ion-button#btn-asignar-mesa::part(native) {
+    background-color: var(--yellow);
+    color: var(--black);
+  }
+
+.user-foto
+{
+    text-align: center;   
+}
+
+.card-header,.contenedor
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;     
+    text-align: center;   
+}
+
+#btn-descargar-excel,#btn-descargar-logs
+{
+    background-color: var(--amarillo);
+    color: var(--negro);
+}
+
+#btn-ingresos
+{
+    background-color: var(--azul);
+    color: var(--negro);
+}
+
+
+
+
+
+.info-usuario
+{
+    font-size: 1.0rem;
+}
+
+.card-body span 
+{
+    font-weight: 600;
+    color: var(--yellow);
+    font-size: 1.1rem;
+    margin: 0px 5px;
+   
+}
+
+.card-body ul,.contenedor-de-item 
+{
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+ 
+    font-size: 1.0rem;
+}
+
+
+.card-body ul li
+{
+    margin: 0px;
+    width: 100%;
+}
+
+.card-body
+{
+    max-width: 100%;
+    max-height: 40vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.botones 
+{
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+ion-button#btn-marcar-como-entregado::part(native)
+{
+    background: var(--green);
+    color: var(--white);
+}
+
+ion-button#btn-marcar-como-completada::part(native)
+{
+    background: var(--yellow);
+    color: var(--black);
+}
+ion-button#btn-pedir-cuenta::part(native)
+{
+    background: var(--green);
+    color: var(--black);
+}
+
+ion-button.button-pop-up::part(native)
+{
+    width: 30vw !important;
+}
+
+.botones ion-button
+{
+    width: 30vw !important;
+}
+
+
+h5 
+{
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--black);
+}
+
+.lista-de-pedidos {
+    list-style: none;
+    border-bottom: 1px dotted var(--white); /* crea los puntitos */
+    padding: 0;
+    margin: 0;
+    width: 100%; /* ancho fijo para que se alineen */
+  }
+
+  .lista-de-descuentos
+  {
+    list-style: none;
+    border-bottom: 1px dotted var(--white); /* crea los puntitos */
+    padding: 0;
+    margin: 0;
+    width: 100%; /* ancho fijo para que se alineen */
+  }
+  
+  .pedido-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around; /* separa nombre y cantidad */
+    align-items: center;
+    color: var(--white);
+    margin: 5px;
+    width: 100%;
+   
+  }
+
+ 
+ .importeTotal 
+  {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .contenedor-de-pedidos .tiempo
+  {
+    font-size: 1.2rem;
+    font-weight: 600;
+ 
+  }
+
+  .importeTotal
+  {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--red-bright);
+  }
+  
+
+  .lista-de-pedidos .cantidad {
+    white-space: nowrap; /* evita que el número se corte */
+  }
+
+
+  .pedido-item span
+  {
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--white);
+  }
+  
+  .producto {
+ /* tapa la línea detrás del texto */
+    padding-right: 2px;
+  }
+  
+  .cantidad {
+
+    padding-left: 2px;
+  }
+
+  ion-button#btn-ver-pedidos::part(native)
+  {
+    background-color: var(--yellow);
+    color: var(--black);
+  }
+
+  ion-button#btn-marcar-como-entregado::part(native)
+  {
+    background-color: var(--green);
+    color: var(--black);
+  }
+
+  ion-button#btn-marcar-como-terminada::part(native)
+  {
+    background-color: var(--red-bright);
+    color: var(--black);
+  }
+

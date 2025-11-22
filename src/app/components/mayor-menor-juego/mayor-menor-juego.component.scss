@@ -1,0 +1,38 @@
+.contenedor-pop-up {
+  width: 90vw;
+  height: 55vh;
+  background-color: var(--black);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+.contenedor-numeros {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  height: 50%;
+}
+
+h2 {
+    text-align: center;
+}
+
+.numero-caja {
+  background-color: var(--white);
+  color: var(--black);
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.contenedor-de-opciones {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}

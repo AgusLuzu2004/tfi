@@ -1,0 +1,155 @@
+<div class="card-conteiner" #cardUsuario >
+  <app-btn-cerrar (eventoBtnCerrar)="this.onClickCerrar()">
+
+  </app-btn-cerrar>
+
+  <div class="card-header">
+    <ion-title>Orden</ion-title>
+  </div>
+  <div class="card-body">
+      <ul [ngStyle]="{'display':'flex','flex-direction':'column','align-items':'center','justify-content':'center'}">
+        
+        @if(this.mesa)
+        {
+          <li>
+            <h6><span>Mesa:</span>{{this.mesa.numero}}</h6>
+        </li>
+        }
+        
+        @if(this.cliente)
+        {
+          <li>
+            <h6><span>Cliente:</span>{{this.cliente.nombreCompleto | titlecase}}</h6>
+          </li>
+        }
+
+        @if(this.empleado)
+        {
+          <li>
+            <h6><span>Mozo:</span>{{this.empleado.nombreCompleto | titlecase}}</h6>
+          </li>
+        }
+       
+        @if(this.orden)
+        {
+          <li> 
+            <h6><span>Fecha:</span>{{this.orden.fecha | fecha}}</h6>
+          </li>
+        }
+     
+
+        @if(this.orden)
+        {
+          <li>
+            <h6><span>Estado:</span>{{this.orden.estado | estadoOrden}}</h6>
+          </li>
+        }
+
+        @if(this.listaDePedidosView)
+        {
+          <li class="contenedor-de-pedidos">
+            <h5><span>Pedidos:</span></h5>
+            <ul class="lista-de-pedidos">
+              @for (unPedido of this.listaDePedidosView; track $index) 
+              {
+                <li class="pedido-item">
+                    <span class="cantidad">{{unPedido.cantidad}}</span>
+                    <span class="producto">{{unPedido.productoNombre | titlecase}}</span>
+                    <span class="tiempoEspera">{{unPedido.tiempoDeEspera | number:'1.0-0'}} Min</span>
+                    <span class="precio">{{unPedido.precio | currency:'$':true}}</span>
+                </li>
+              }
+            </ul>
+           
+          </li>
+        }
+
+        @if(this.listaDeDescuentosView)
+        {
+          <li>
+            <h5><span>Descuentos:</span></h5>
+            <ul class="lista-de-descuentos">
+              @for (unDescuento of this.listaDeDescuentosView; track $index) 
+              {
+                <li id="descuento-item" class="pedido-item">
+                    <span class="cantidad">{{unDescuento.cantidad}}</span>
+                    <span class="juego">{{unDescuento.juego | titlecase}}</span>
+                    <span class="porcentaje">{{this.ObtenerPorcentajeStr(unDescuento)}}</span>
+                </li>
+              }
+            </ul>
+          </li>
+        }
+
+        @if(this.estadoPropina)
+        {
+          <li>
+            <h6><span>Estado De Satisfaccion:</span>{{this.ObtenerEstadoDeSatisfaccion()}}</h6>
+          </li>
+        }
+
+        <li>
+          <h3><span class="tiempo" >Tiempo De Espera:</span>{{this.tiempoDeEsperaMayor | number:'1.0-0'}} Min</h3>
+          <h3><span class="importeTotal">Importe Total:</span>{{this.importeTotal | currency:'$':true}}</h3>
+        </li>
+       
+        
+        
+
+      </ul>
+  </div>
+
+  <div class="botones">
+
+    @if(this.btnMarcarComoEntregado)
+    {
+      <ion-button id="btn-marcar-como-entregado" class="button-pop-up" (click)="onClickBtnMarcarComoEntregado()">
+        Marcar Como Entregado
+      </ion-button>
+    }
+
+    @if(this.btnMarcarComoTerminada)
+    {
+      <ion-button id="btn-marcar-como-completada" class="button-pop-up" (click)="onClickBtnMarcarComoCompletada()">
+        Marcar Como Completada
+      </ion-button>
+    }
+
+    @if(this.btnVerPedidos)
+    {
+      <ion-button id="btn-ver-pedidos" class="button-pop-up" (click)="onClickBtnVerPedidos()">
+        Ver Pedidos
+        </ion-button>
+    }
+
+    @if(this.btnPedirCuenta)
+    {
+      <ion-button id="btn-pedir-cuenta" class="button-pop-up" (click)="onClickBtnPedirCuenta()">
+       Pedir Cuenta
+       </ion-button>
+    }
+
+    @if(this.btnPagarOrden)
+    {
+      <ion-button id="btn-pagar-orden" class="button-pop-up" (click)="onClickBtnPagarOrden()">
+        Pagar Cuenta
+       </ion-button>
+    }
+  </div>
+</div>
+
+
+@if(this.popUpMostrarListaDePedidos)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-tabla-pedidos-pop-up [listaDePedidos]="this.listaDePedidos"
+      (eventoBtnCerrar)="this.onClickBtnCerrarMostrarListaDePedidos()" 
+      (eventoActualizarTabla)="this.onActualizarTablaPedidos($event)"
+      
+      >
+      </app-tabla-pedidos-pop-up>
+    </div>
+  </div>
+}
+

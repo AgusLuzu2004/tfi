@@ -1,0 +1,60 @@
+
+
+
+  <ion-content>
+    <ion-title>Salas de Chat</ion-title>
+  
+    @if(this.listaDeChatRooms)
+    {
+      @for (chatroom of this.listaDeChatRooms; track $index) {
+        <ion-card class="chatroom-card">
+      <ion-card-header>
+        <ion-card-title>Sala de Chat</ion-card-title>
+      </ion-card-header>
+    
+      <ion-card-content>
+        <div class="info">
+          <p><strong>Fecha de Creación:</strong> {{ chatroom.created_at | date:'short' }}</p>
+          <p><strong>Estado:</strong> {{ chatroom.estado | estadoChatRoom }}</p>
+          @if(esMozo)
+          {
+            <p><strong>N° de Mesa:</strong> {{ this.ObtenerIdDeMesa(chatroom)}}</p>
+          }
+        </div>
+      </ion-card-content>
+    
+      <ion-footer class="ion-no-border">
+        <ion-button expand="block" [routerLink]="['/chat', chatroom.id]">
+          Ir al Chat
+        </ion-button>
+      </ion-footer>
+    </ion-card>
+    
+      }
+    }
+   
+  
+  </ion-content>
+
+  <app-botones-flotantes [btnBack]="true" (backClick)="this.onClickBtnBack()" 
+  [fabHorizontal]="'start'" [fabVertical]="'top'" [fabSlot]="'fixed'">
+
+  </app-botones-flotantes>
+
+  @if(this.btnCrear)
+  {
+    <app-botones-flotantes 
+    [fabHorizontal]="'end'" [fabVertical]="'bottom'" [fabSlot]="'fixed'" [btnCrear]="this.btnCrear" (crearClick)="this.onClickBtnCrear()">
+  
+    </app-botones-flotantes>
+  }
+
+
+
+@if(this.loader)
+{
+  <app-loader>
+
+  </app-loader>
+}
+

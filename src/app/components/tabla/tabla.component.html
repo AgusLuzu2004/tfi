@@ -1,0 +1,37 @@
+
+<div class="contenedor-tabla">
+  <ion-grid [ngStyle]="this.estilosTabla" >
+    <ion-row lines="full" [ngStyle]="this.estilosCabecera">
+      @for (unaCabecera of this.cabeceras; track $index) 
+      {
+        <ion-col lines="full" [attr.size]="this.sizeCabecera"  [attr.size-sm]="this.sizeSmCabecera"  class="cabecera" ><span>{{unaCabecera}}</span></ion-col> 
+      }
+    </ion-row>
+    
+    @for (item of this.listaDeDatos; track $index) 
+    {
+      <ion-row lines="full" [ngStyle]="this.estilosRenglones" (click)="onClickRenglon(item)" >
+        @for (unAtributo of listaDeAtributos; track $index) 
+        {
+          @if(unAtributo === 'fotoUrl')
+          {
+            <ion-col [attr.size]="this.sizeRenglones"  [attr.size-sm]="this.sizeSmRenglones"  lines="full" class="item"  >
+          
+                <div class="contenedor-foto">
+                  <img [src]="item[unAtributo]">
+                </div>
+             
+           
+            </ion-col>
+          }@else {
+            <ion-col  [attr.size]="this.sizeRenglones"  [attr.size-sm]="this.sizeSmRenglones"  lines="full" class="item"  >
+              <span>{{item[unAtributo]}}</span>
+            </ion-col>
+          }
+         
+        }
+      </ion-row>
+    }
+  </ion-grid>
+</div>
+

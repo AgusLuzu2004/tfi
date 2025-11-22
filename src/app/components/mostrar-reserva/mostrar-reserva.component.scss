@@ -1,0 +1,118 @@
+.user-icon svg
+{
+  width: 30vw;
+  height: 12vw;
+}
+
+
+
+
+ion-button#btn-desavilitar::part(native) {
+    background-color: var(--red-bright) !important;
+    color: var(--white) !important;
+  }
+
+ion-button#btn-activar::part(native) {
+    background-color: var(--green);
+    color: var(--white);
+  }
+ion-button#btn-asignar-mesa::part(native) {
+    background-color: var(--yellow);
+    color: var(--black);
+  }
+
+ion-button#btn-mesa::part(native) {
+    background-color: var(--yellow);
+    color: var(--black);
+  }
+
+ion-button#btn-ver-usuario::part(native) {
+    background-color: var(--green);
+    color: var(--black);
+  }
+
+.user-foto
+{
+    text-align: center;   
+}
+
+.card-header,.contenedor
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;     
+    text-align: center;   
+}
+
+#btn-descargar-excel,#btn-descargar-logs
+{
+    background-color: var(--yellow);
+    color: var(--black);
+}
+
+#btn-ingresos
+{
+    background-color: var(--blue);
+    color: var(--black);
+}
+
+.card-conteiner
+{
+    width: 95vw;
+    height: 65vh;
+   
+    background-color: var(--black) !important;
+    border-radius: 20px;
+    padding: 2rem;
+    
+}
+
+
+
+.info-usuario
+{
+    font-size: 1.0rem;
+}
+
+.card-body span 
+{
+    font-weight: bold;
+    color: var(--yellow);
+    font-size: 1.1rem;
+    margin: 0px 5px;
+   
+}
+
+.card-body ul,.contenedor-de-item 
+{
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    font-size: 1.0rem;
+}
+
+
+.card-body ul li
+{
+    margin: 3px;
+    width: 100%;
+}
+
+.card-body
+{
+    max-width: 100%;
+    max-height: 40vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.botones 
+{
+    gap: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}

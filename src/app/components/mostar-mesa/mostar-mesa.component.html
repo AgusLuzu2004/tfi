@@ -1,0 +1,76 @@
+<div class="card-conteiner" #cardUsuario [ngStyle]="{'background-color':this.backgroundColor}">
+  <app-btn-cerrar (eventoBtnCerrar)="this.onClickCerrar()">
+
+  </app-btn-cerrar>
+
+  <div class="info-usuario">
+      <div class="card-header">
+          @if(this.mesa && this.mesa.fotoUrl)
+          {
+            <div class="user-foto">
+                <img [src]="this.mesa.fotoUrl" alt="avatar" width="200" height="200" style="border-radius: 50%;">
+            </div>
+          }
+      </div>
+
+      <div class="card-body">
+          <ul [ngStyle]="{'display':'flex','flex-direction':'column','align-items':'center','justify-content':'center'}">
+              <li>
+  
+              @if(this.mesa)
+              {
+                <li>
+                  <h6>
+                  <span>Numero:</span>{{this.mesa.numero}}</h6>
+                </li>
+              }
+         
+              @if(this.mesa)
+              {
+                 
+                <li><h6><span>Cantidad De Comensales:</span>{{this.mesa.cantidadDeComensales}}</h6></li>
+                 
+              }
+
+              @if(this.mesa)
+              {
+                <li>
+                    <h6><span>Tipo:</span>{{this.mesa.tipo | tipoMesa}}</h6>
+                </li>
+              }
+
+              @if(this.mesa)
+              {
+                <li>
+                    <h6><span>Tipo De Uso:</span>{{this.mesa.tipoDeUso | tipoUsoMesa}}</h6>
+                </li>
+              }
+
+              @if(this.mesa )
+              {
+                <li >
+                    <h6><span>Estado:</span>{{this.mesa.estado | estadoMesa}}</h6>
+                </li>
+              }
+
+
+
+          </ul>
+      </div>
+  </div>
+  <div class="botones">
+    @if(this.btnDescargarQr)
+    {
+      <ion-button id="btn-descargar-qr" class="button-pop-up" (click)="onClickBtnDescargarQr()">Descargar QR
+        </ion-button>
+    }
+
+    @if(this.btnAsignarMesa)
+    {
+      <ion-button id="btn-asignar-mesa" class="button-pop-up" (click)="onClickBtnAsignarMesa()"
+      >Asignar Mesa
+      </ion-button>
+    }
+  </div>
+</div>
+

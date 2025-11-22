@@ -1,0 +1,44 @@
+<ion-content>
+  <ion-title>Listado de Pedidos De Repartos</ion-title>
+  
+  @if(this.listaTabla && this.listaTabla.length > 0)
+  {
+    <div class="contenedor-tabla">
+      <app-tabla [cabeceras]="this.cabecerasTabla" [listaDeDatos]="this.listaTabla"
+      [listaDeAtributos]="this.listaDeAtributosTabla" [canalTabla]="this.canalTabla"
+      (eventoClickElemento)="this.onClickElemento($event)"
+      (eventoActualizarTabla)="this.onActualizarTabla($event)"
+      (eventoAgregarElemento)="this.onAgregarElemento($event)"
+      [listaDeDatos]="this.listaTabla"
+      [sizeCabecera]="4"
+      [sizeRenglones]="4"
+      [sizeSmCabecera]="3"
+      [sizeSmRenglones]="3"
+      >
+  
+    </app-tabla>
+    </div>
+  }
+  
+  
+</ion-content>
+
+@if(this.popUpMostrarDelivery)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostrar-un-pedido-de-delivery 
+      (eventoActualizar)="this.onActualizarTabla($event)"
+      [unPedido]="this.pedidoSeleccionado" 
+      (eventoCerrarPopUp)="this.onClickBtnCerrarMostrarDelivery()" >
+      </app-mostrar-un-pedido-de-delivery>
+    </div>
+  </div>
+}
+
+
+
+
+
+
+

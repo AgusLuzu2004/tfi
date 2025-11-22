@@ -1,0 +1,66 @@
+<div class="contenedor-pop-up">
+
+  <div class="btn-cerrar">
+    <app-btn-cerrar (eventoBtnCerrar)="this.onClickBtnCerrar()">
+
+    </app-btn-cerrar>
+  </div>
+
+  <div class="contenedor-titulo">
+    <ion-title>Piedra, Papel o Tijera</ion-title>
+  </div>
+ 
+
+  <div class="contenedor-de-juego">
+
+    <div class="contenedor-de-jugadores">
+      <div class="jugador-usuario">
+        
+        <h2>Tu</h2>
+        <div class="contenedor-de-opcion-img" id="jugador-usuario-img">
+          @if(this.jugadorUsuarioOpcionActual)
+          {
+            <img [src]="this.jugadorUsuarioOpcionActual.fotoUrl" class="opcion-img"
+            [alt]="this.jugadorUsuarioOpcionActual.nombre">
+          }@else {
+            <div class="contenedor-texto">
+              <h5><span>Opcion Elegida</span></h5>
+            </div>
+          }
+        </div>
+        
+
+      </div>
+      <div class="jugador-rival">
+        
+        <h2>Rival</h2>
+        <div id="jugador-rival-img" class="contenedor-de-opcion-img">
+          @if(this.jugadorRivalOpcionActual)
+          {
+            <img [src]="this.jugadorRivalOpcionActual.fotoUrl" 
+            class="opcion-img"  [alt]="this.jugadorRivalOpcionActual.nombre">
+          }@else {
+            <div class="contenedor-texto">
+              <h5><span>Opcion Del Rival</span></h5>
+            </div>
+            
+           }
+         
+        </div>
+      </div>
+
+    </div>
+
+    <div class="contenedor-de-opciones">
+      @for (unaOpcion of this.listaDeOpcionesView; track $index) 
+      {
+        <ion-button class="opcion" (click)="this.onClickOpcion(unaOpcion)" [ngStyle]="{'--background':unaOpcion.color}"
+        >
+        {{unaOpcion.nombre}}
+        </ion-button>
+      }
+    </div>
+  </div>
+</div>
+<!-- 
+<img src="../../../assets/opcion/piedra.jpg" alt="Papel" id="papel"> -->

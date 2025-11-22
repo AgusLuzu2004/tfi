@@ -1,0 +1,42 @@
+
+<ion-content [fullscreen]="true">
+
+  <ion-title>Lista de Pedidos</ion-title>
+  @if(this.listaDePedidosTabla)
+  {
+    <app-tabla [cabeceras]="this.cabecerasTabla"
+    [listaDeDatos]="this.listaDePedidosTabla"
+    [listaDeAtributos]="this.listaDeAtributosTabla"
+    [canalTabla]="this.canalTabla"
+    
+    (eventoClickElemento)="this.onClickElemento($event)" 
+    (eventoActualizarTabla)="this.onActualizarTabla($event)"
+    [estilosTabla]="{
+      'width': '100vw',
+      'height': '45vh',
+      'max-height': '70vh',
+      'overflow-x': 'hidden',
+      'overflow-y': 'auto',
+      'color': 'var(--brown)'}"
+
+   
+    >
+  
+    </app-tabla>
+  }
+
+
+
+</ion-content>
+
+@if(this.popUpMostrarPedido)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostrar-pedido (eventoCerrarPopUp)="this.onClickBtnCerrarMostrarPedido()" 
+      (eventoActualizar)="this.onActualizarTabla($event)"
+      [unPedido]="this.pedidoSeleccionado">
+      </app-mostrar-pedido>
+    </div>
+  </div>
+}

@@ -1,0 +1,208 @@
+<div class="card-conteiner" #cardUsuario >
+    <app-btn-cerrar (eventoBtnCerrar)="this.onClickCerrar()">
+  
+    </app-btn-cerrar>
+  
+    <div class="card-header">
+      <ion-title>Pedido De Reparto</ion-title>
+    </div>
+    <div class="card-body">
+        <ul [ngStyle]="{'display':'flex','flex-direction':'column','align-items':'center','justify-content':'center'}">
+          
+        
+          @if(this.cliente)
+          {
+            <li>
+              <h6><span>Cliente:</span>{{this.cliente.nombreCompleto | titlecase}}</h6>
+            </li>
+          }
+  
+          @if(this.empleado)
+          {
+            <li>
+              <h6><span>Delivery:</span>{{this.empleado.nombreCompleto | titlecase}}</h6>
+            </li>
+          }
+         
+          @if(this.solicitudDeDelivery)
+          {
+            <li> 
+              <h6><span>Fecha:</span>{{this.solicitudDeDelivery.fecha | fecha}}</h6>
+            </li>
+          }
+       
+  
+          @if(this.ordenDeDelivery)
+          {
+            <li>
+              <h6><span>Estado:</span>{{this.ordenDeDelivery.estado | estadoOrden}}</h6>
+            </li>
+          }@else {
+
+            @if(this.solicitudDeDelivery)
+            {
+              <li>
+                <h6><span>Estado:</span>{{this.solicitudDeDelivery.estado | estadoDeSolicitudDelivery}}</h6>
+              </li>
+            }
+          }
+
+          @if(this.motivoDeRechazo)
+          {
+            <li>
+              <h6><span>Motivo de Rechazo:</span>{{this.motivoDeRechazo}}</h6>
+            </li>
+          }
+  
+          @if(this.listaDePedidosView)
+          {
+            <li class="contenedor-de-pedidos">
+              <h5><span>Pedidos:</span></h5>
+              <ul class="lista-de-pedidos">
+                @for (unPedido of this.listaDePedidosView; track $index) 
+                {
+                  <li class="pedido-item">
+                      <span class="cantidad">{{unPedido.cantidad}}</span>
+                      <span class="producto">{{unPedido.productoNombre | titlecase}}</span>
+                      <span class="tiempoEspera">{{unPedido.tiempoDeEspera | number:'1.0-0'}} Min</span>
+                      <span class="precio">{{unPedido.precio | currency:'$':true}}</span>
+                  </li>
+                }
+              </ul>
+             
+            </li>
+          }
+  
+          <!-- @if(this.listaDeDescuentosView)
+          {
+            <li>
+              <h5><span>Descuentos:</span></h5>
+              <ul class="lista-de-descuentos">
+                @for (unDescuento of this.listaDeDescuentosView; track $index) 
+                {
+                  <li id="descuento-item" class="pedido-item">
+                      <span class="cantidad">{{unDescuento.cantidad}}</span>
+                      <span class="juego">{{unDescuento.juego | titlecase}}</span>
+                      <span class="porcentaje">{{this.ObtenerPorcentajeStr(unDescuento)}}</span>
+                  </li>
+                }
+              </ul>
+            </li>
+          } -->
+  
+          @if(this.estadoPropina)
+          {
+            <li>
+              <h6><span>Estado De Satisfaccion:</span>{{this.ObtenerEstadoDeSatisfaccion()}}</h6>
+            </li>
+          }
+  
+          <li>
+            @if(this.mostrarTiempoDeEspera)
+            {
+              <h3><span class="tiempo" >Tiempo De Espera:</span>{{this.tiempoDeEsperaMayor | number:'1.0-0'}} Min</h3>
+            }
+           
+            <h3>
+              <div class="contenedor-importe">
+                <span class="importeTotal">Importe Total </span>
+                <span class="importe-total-precio">{{this.importeTotal | currency:'$ARS':true}}</span>
+              </div>
+            </h3>
+          </li>
+        </ul>
+    </div>
+  
+    <div class="botones">
+  
+      @if(this.btnMarcarComoEntregado)
+      {
+        <ion-button id="btn-marcar-como-entregado" class="button-pop-up" (click)="onClickBtnMarcarComoEntregado()">
+          Marcar Como Entregado
+        </ion-button>
+      }
+  
+      @if(this.btnMarcarComoTerminada)
+      {
+        <ion-button id="btn-marcar-como-completada" class="button-pop-up" (click)="onClickBtnMarcarComoCompletada()">
+          Marcar Como Completada
+        </ion-button>
+      }
+  
+      @if(this.btnVerPedidos)
+      {
+        <ion-button id="btn-ver-pedidos" class="button-pop-up" (click)="onClickBtnVerPedidos()">
+          Ver Pedidos
+          </ion-button>
+      }
+
+      @if(this.btnEnviarPedido)
+      {
+        <ion-button id="btn-ver-pedidos" class="button-pop-up" (click)="onClickBtnEnviarOrden()">
+          Enviar Pedido
+          </ion-button>
+      }
+  
+      @if(this.btnPagarOrden)
+      {
+        <ion-button id="btn-pagar-orden" class="button-pop-up" (click)="onClickBtnPagarOrden()">
+          Pagar Cuenta
+         </ion-button>
+      }
+
+      @if(this.btnEnviarSolicitud)
+      {
+        <ion-button id="btn-enviar-solicitud" class="button-pop-up" (click)="onClickBtnEnviarSolicitud()">
+          Enviar Solicitud
+         </ion-button>
+      }
+
+      @if(this.btnAceptarSolicitud)
+      {
+        <ion-button id="btn-aceptar-solicitud" class="button-pop-up" (click)="onClickBtnAceptarSolicitud()">
+          Aceptar Solicitud
+         </ion-button>
+      }
+
+      @if(this.btnRechazarSolicitud)
+      {
+        <ion-button id="btn-rechazar-solicitud" class="button-pop-up" (click)="onClickBtnRechazarSolicitud()">
+          Rechazar Solicitud
+         </ion-button>
+      }
+    </div>
+  </div>
+  
+  
+@if(this.popUpMostrarListaDePedidos)
+{
+<div class="overlay">
+    <div class="popup-container">
+      <app-listado-de-pedidos-de-delibery-pop-up 
+      [listaDePedidos]="this.listaDePedidos" 
+      (eventoBtnCerrar)="this.onClickBtnCerrarMostrarListaDePedidos()"
+      (eventoActualizarTabla)="this.onActualizarTablaPedidos($event)">
+      </app-listado-de-pedidos-de-delibery-pop-up>
+  
+    
+    </div>
+</div>
+}
+
+@if(this.popUpAltaComentario)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-alta-comentario 
+      [titulo]="'Motivo De Rechazo'" 
+      [comentarioControl]="this.comentarioControl"
+      (enviarComentarioEvent)="this.onClickEnviarComentario($event)" 
+      (eventoCancelar)="this.onClickBtnCerrarAltaComentario()" 
+      (cerrarComponenteEvent)="this.onClickBtnCerrarAltaComentario()"
+      (comentarioInvalidoEvent)="this.onComentarioInvalidoEvent($event)">
+      </app-alta-comentario>
+    </div>
+  </div>
+}
+  
+  

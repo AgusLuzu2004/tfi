@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true">
+  <ion-title>Clientes Pendientes</ion-title>
+  
+  <div class="contenedor-tabla">
+    <app-tabla [cabeceras]="this.cabecerasTabla" [listaDeDatos]="this.listaDeClientesPendientes"
+    [listaDeAtributos]="this.listaDeAtributosTabla" [canalTabla]="this.canalTabla"
+    (eventoClickElemento)="this.onClickElemento($event)"
+    (eventoActualizarTabla)="this.onActualizarTabla($event)"
+    (eventoAgregarElemento)="this.onAgregarElemento($event)"
+    [listaDeDatos]="this.listaTabla"
+    [sizeCabecera]="4"
+    [sizeRenglones]="4"
+    [sizeSmCabecera]="3"
+    [sizeSmRenglones]="3"
+    >
+
+  </app-tabla>
+  </div>
+  
+</ion-content>
+
+
+@if(this.popUpMostrarUsuario)
+{
+<div class="overlay">
+  <div class="popup-container">
+    <div>
+      <app-mostar-usuario [titulo]="'Usuario'"
+      [usuario]="this.clienteSeleccionado"
+      [btnEditarEstado]="true"
+      (eventoCerrarPopUp)="this.onClickCerrarPopUp()"
+      (eventoActualizar)="this.onActualizarTabla($event)"
+      ></app-mostar-usuario>
+    </div>
+  </div>
+</div>
+}
+

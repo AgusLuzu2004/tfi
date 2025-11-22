@@ -1,0 +1,141 @@
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #8D6E63;
+}
+
+.chat-title {
+  font-size: 1.5rem;
+  text-align: center;
+  margin: 1rem 0;
+  color: #FAF9F6;
+}
+
+.chat-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 1rem;
+  margin-bottom: 120px; 
+}
+
+.messages-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.message-card {
+  border-radius: 12px;
+  padding: 1rem;
+  max-width: 75%;
+  border: 1px solid #8D6E63;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.message-card.sent {
+  align-self: flex-end;
+  background-color: #6A994E;
+  color: #FAF9F6;
+  
+  border: 1px solid #6A994E;
+}
+
+.message-card.received {
+  align-self: flex-start;
+  background-color: #E63946;
+  color: #FAF9F6;
+  border: 1px solid #8D6E63;
+}
+
+.message-header {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+
+.message-header span{
+    margin-right: 0.5rem;
+}
+
+.sender-name { font-weight: bold; }
+.timestamp { font-style: italic; font-size: 1rem; opacity: 0.7; }
+.message-body { 
+  font-size: 1.3rem; 
+  line-height: 1.3rem; 
+  word-wrap: break-word;
+  white-space: normal;   
+  overflow-wrap: break-word;
+
+ }
+
+.chat-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  background-color: #F4A261;
+  align-items: flex-end; 
+}
+
+.chat-footer form {
+  display: flex;
+  flex: 1;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.chat-footer ion-textarea {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 1.4rem;
+
+  --border-radius: 10px;
+  --background: #2c2c2c;
+}
+
+.chat-footer button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.2rem;
+  border-radius: 12px;
+  height: 100%;
+  border: none;
+  background-color: #E63946;
+  color: #FAF9F6;
+}
+
+
+
+.frm-contenedor
+{
+    display: flex;
+    align-items: center;
+    align-content: center;
+    align-self: center;
+    
+
+}
+
+.contenedor-de-text-area
+{
+    width: 100%;
+    
+}
+
+
+ion-button.send-message::part(native)
+{
+  --background: #E63946;
+  margin: 0px !important;
+
+}
+
+ion-button#btn-enviar-menensaje::part(native)
+{
+  --background: #E63946;
+  margin: 0px !important;
+}

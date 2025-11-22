@@ -1,0 +1,38 @@
+
+
+
+ion-button {
+  --background: var(--black);
+    margin: 22px;
+}
+
+ion-content
+{
+  height: 100vh;
+  width: 100vw;
+} 
+
+
+
+
+.btn-iniciar-sesion {
+    text-decoration: none;   /* Quita el subrayado del link */
+    font-weight: bold;       /* Le da más grosor al texto */
+    color: var(--yellow);          /* Cambia el color del texto */
+    cursor: pointer;         /* Hace que se vea como clickeable */
+  }
+  
+  .container-iniciar-sesion
+  {
+    text-align: center;
+  }
+  
+  .container-iniciar-sesion ion-text
+  {
+    font-size: 1.3rem;
+  }
+
+ion-title
+{
+  margin: 15px 5px !important;
+}

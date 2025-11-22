@@ -1,0 +1,51 @@
+
+
+<ion-content>
+  <ion-title>Lista de Mesas</ion-title>
+  <app-tabla [cabeceras]="this.cabecerasTabla" [listaDeDatos]="this.listaTabla"
+    [listaDeAtributos]="this.listaDeAtributosTabla" [canalTabla]="this.canalTabla"
+    (eventoClickElemento)="this.onClickElemento($event)"
+    (eventoActualizarTabla)="this.onActualizarTabla($event)"
+    (eventoAgregarElemento)="this.onAgregarElemento($event)" 
+    [sizeCabecera]="3"
+    [sizeSmCabecera]="3"
+    [sizeRenglones]="3"
+    [sizeSmRenglones]="3" 
+    [estilosTabla]="{
+      'width': '100vw',
+      'height': '70vh',
+      'max-height': '70vh',
+      'overflow-x': 'hidden',
+      'overflow-y': 'auto',
+    }"
+    >
+  </app-tabla>
+</ion-content>
+
+<app-botones-flotantes [btnCrear]="true" (crearClick)="this.onClickBtnCrear()">
+
+</app-botones-flotantes>
+
+
+
+@if(this.popUpMostrarMesa)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostar-mesa (eventoCerrarPopUp)="this.onClickBtnCerrarMesa()" 
+      [mesa]="this.mesaSeleccionada"
+      >
+      </app-mostar-mesa>
+    </div>
+  </div>
+}
+
+<!-- @if(this.loader)
+{
+  <app-loader></app-loader>
+}
+
+ -->
+
+
+

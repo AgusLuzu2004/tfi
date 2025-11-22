@@ -1,0 +1,81 @@
+
+
+<ion-content >
+
+  <div class="contenido">
+
+    <div class="title">
+      <ion-title>Crear Mesa</ion-title>
+    </div>
+   
+
+   
+    <form action="" [formGroup]="this.frmMesa" class="contenedor-form">
+
+        <div >
+          <app-input [label]="'Cantidad de Comensales'" 
+          [type]="'text'" 
+          [icon]="'people-outline'"
+          [placeholder]="'4'"
+          [frmControlName]="'comensales'"
+          [frmGrupo]="this.frmMesa" 
+          [estilosIonItem]="{'width': '90vw'}">
+          </app-input>
+        </div>
+      
+      
+        <div>
+          <app-select [label]="'Tipo De Mesa'" [lista]="listaDeTiposDeMesa" 
+          (eventoSeleccion)="onSeleccionarTipoMesa($event)">
+    
+          </app-select>
+        </div>
+
+        <div>
+          <app-select [label]="'Tipo De Uso'" [lista]="listaDeTiposDeUsoDeMesa" 
+          (eventoSeleccion)="onSeleccionarTipoDeUsoDeMesa($event)" 
+          [estilosIonSelect]="{'--background':'var(--green)','--border-color':'var(--black)'}">
+          
+          </app-select>
+        </div>
+          
+        
+        <!-- <div class="card">
+          @if(this.imagenMesa)
+          {
+            <img [src]="this.imagenMesa" alt="foto de la mesa">
+          }@else {
+            <ion-icon name="image-outline"></ion-icon>
+          }
+        </div> -->
+        
+        <div>
+         
+          <ion-button  class="btn-foto" (click)="onBtnAgregarFoto()" expand="block">
+            <ion-icon name="camera-outline"></ion-icon>
+            Agregar Foto
+          </ion-button>
+        </div>
+          
+        
+      </form>
+   
+    
+      
+    
+  
+  
+    <ion-button expand="block" class="btn-alta-mesa"  (click)="onBtnCrearMesa()">Crear Mesa</ion-button>
+
+</div>
+
+</ion-content >
+
+
+@if(this.loader)
+{
+  <app-loader></app-loader>
+}
+
+<app-botones-flotantes [btnBack]="true" (backClick)="this.onClickBtnBack()" 
+[fabHorizontal]="'start'" [fabVertical]="'top'" [fabSlot]="'fixed'">

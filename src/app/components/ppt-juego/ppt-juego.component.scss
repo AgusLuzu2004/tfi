@@ -1,0 +1,104 @@
+.contenedor-pop-up
+{
+    width: 95vw;
+    height: 67vh;
+    background-color: var(--black);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 1rem;
+}
+
+.contenedor-titulo
+{
+    margin-bottom: 30px;
+}
+
+.contenedor-de-juego
+{
+
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+
+
+} 
+
+.contenedor-de-jugadores
+{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+ 
+    height: 30vh;
+    margin-bottom: 60px;
+}
+
+.contenedor-de-opcion-img
+{
+    border-radius: 50%;
+    width: 40vw;
+    height: 20vh;
+    background-color: #b3d0f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.contenedor-de-opcion-img .opcion-img
+{
+    border-radius:60px;
+
+}
+
+#jugador-usuario-img .opcion-img 
+{
+    transform: rotate(90deg) scaleX(-1);
+
+}
+
+#jugador-rival-img .opcion-img 
+{
+    transform: rotate(-90deg);
+}
+
+
+
+.contenedor-de-opciones
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+}
+
+.contenedor-texto
+{
+    color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+ion-button::part(native)
+{
+    width:25vw;
+}
+
+img 
+{
+    width: 28vw;
+}
+
+.contenedor-titulo
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+
+}

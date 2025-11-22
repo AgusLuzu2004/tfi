@@ -1,0 +1,104 @@
+.user-icon svg
+{
+  width: 30vw;
+  height: 12vw;
+}
+
+
+
+
+.user-foto
+{
+    text-align: center;   
+}
+
+.card-header,.contenedor
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;     
+    text-align: center;   
+}
+
+.card-conteiner
+{
+    width: 90vw;
+    height: 65vh;
+   
+    background-color: var(--black) !important;
+
+    border-radius: 20px;
+    padding: 1rem;
+    
+}
+
+.info-usuario
+{
+    font-size: 1.0rem;
+}
+
+.contenedor-de-item .titulo h3
+{
+    font-weight: bold;
+    color: var(--yellow);
+    font-size: 1.2rem;
+}
+
+.card-body 
+{
+  
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    font-size: 1.0rem;
+}
+
+.contenedor-de-item
+{
+    display: flex;
+}
+
+.contenedor-de-item span 
+{
+    margin: 0px 5px;
+}
+
+
+.card-body .contenedor-de-item
+{
+    margin: 5px 25px;
+    width: 100%;
+}
+
+.card-body
+{
+    max-width: 100%;
+    max-height: 40vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.botones 
+{
+    gap: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+ion-button#btn-rechazar::part(native) {
+    background: var(--red-bright) !important;
+    color: var(--white) !important;
+  }
+
+ion-button#btn-ver-usuario::part(native) {
+    background : var(--green);
+    color: var(--white);
+  }
+
+ion-button#btn-asignar-mesa::part(native) {
+    background: var(--yellow);
+    color: var(--white);
+  }

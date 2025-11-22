@@ -1,0 +1,114 @@
+<app-botones-flotantes fabHorizontal="start" fabVertical="top" fabSlot="fixed" 
+[btnCerrarSesion]="true" (cerrarSesionClick)="this.onClickBtnCerrarSesion()">
+
+</app-botones-flotantes>
+<!-- [btnCamara]="true" (camaraClick)="this.onClickBtnCamara()" -->
+@if(this.btnQr)
+{
+<app-botones-flotantes fabHorizontal="start" fabVertical="bottom" fabSlot="fixed" [btnQr]="true"
+  (qrClick)="this.btnQrClick()" [btnAccesoChat]="this.btnChat" (accesoChatClick)="this.onClickBtnChat()"
+  [btnOrden]="this.btnOrden" (ordenClick)="this.onClickBtnOrden()" [btnCrearCliente]="this.btnCrearCliente"
+  (crearClienteClick)="this.onClickBtnCrearCliente()" 
+  >
+</app-botones-flotantes>
+}
+
+@if(this.botonesFlotantesDeCliente)
+{
+<app-botones-flotantes [btnEncuesta]="this.btnEncuesta" (encuestaClick)="this.onClickBtnEncuesta()"
+  [btnListaDeEspera]="this.btnListaDeEspera" (listaDeEsperaClick)="this.onClickBtnListaDeEspera()"
+  [btnEstadisticas]="this.btnEstadisticas" (estadisticasClick)="this.onClickBtnEstadisticas()"
+  [btnAccesoJuegos]="this.btnAccesoJuegos" (accesoJuegosClick)="this.onClickBtnAccesoJuegos()"
+  [btnAccesoMenu]="this.btnAccesoMenu" (clickAccesoMenu)="this.onClickBtnAccesoMenu()"
+  [btnAltaReserva]="this.btnReserva" (eventoAltaReserva)="this.onClickBtnAltaReserva()"
+  [btnAltaDelivery]="this.btnDelivery" (eventoAltaDelivery)="this.onClickBtnAltaDelivery()"
+  [btnMostrarPedidoDelivery]="this.btnMostrarPedidoDelivery" 
+  (eventoMostrarPedidoDelivery)="this.onClickBtnMostrarPedidoDelivery()"
+  
+  >
+
+</app-botones-flotantes>
+}
+
+@if(this.popUpMostrarMesa)
+{
+<app-mostar-mesa (eventoCerrar)="this.onClickBtnCerrarMesa()" [mesa]="this.mesaEscaneada">
+</app-mostar-mesa>
+}
+
+@if(this.popUpMostrarListaDePedidos)
+{
+<app-tabla-pedidos-pop-up (eventoBtnCerrar)="this.onClickBtnCerrarMostrarListaDePedidos()">
+</app-tabla-pedidos-pop-up>
+}
+
+
+@if(this.popUpMostrarOrden)
+{
+
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostrar-orden (eventoCerrarPopUp)="this.onClickCerrarMostrarOrden()" 
+      (eventoActualizar)="this.onActualizarOrden($event)"
+      [orden]="this.ordenActual">
+    </app-mostrar-orden>
+  </div>
+</div>
+}
+
+@if(this.popUpMostrarMenuDeJuegos)
+{
+<div class="overlay">
+  <div class="popup-container">
+    <app-menu-juegos (eventoCerrar)="this.onClickBtnCerrarMenuDeJuegos()">
+    </app-menu-juegos>
+  </div>
+</div>
+}
+
+@if(this.popUpAltaReserva){
+
+<div class="overlay">
+  <div class="popup-container">
+    <app-alta-reserva (eventoCerrar)="this.onClickBtnCerrarAltaReserva()">
+    </app-alta-reserva>
+  </div>
+</div>
+}
+
+@if(this.popUpAltaDelivery)
+  {
+    <div class="overlay">
+      <div class="popup-container">
+        <app-mapa-component 
+        (eventoClickBotonMarcarUbicacion)="this.onClickBtnMarcarUbicacion($event)" 
+        (eventoBtnCerrar)="this.onClickBtnCerrarMapa()">
+      </app-mapa-component>
+      </div>
+    </div>
+  }
+
+@if(this.popUpMostrarPedidoDelivery)
+{
+<div class="overlay">
+      <div class="popup-container">
+        <app-mostrar-delivery (eventoCerrarPopUp)="this.onClickBtnCerrarMostrarPedidoDelivery()" 
+        [solicitudDeDelivery]="this.solicitudDePedidoDeDelivery">
+        </app-mostrar-delivery>
+      </div>
+    </div>
+}
+
+
+
+
+<!-- 
+@if(this.popUpAltaEncuesta)
+{
+<div class="overlay">
+  <div class="popup-container">
+    <app-alta-encuesta (eventoCerrar)="this.onClickBtnCerrarAltaEncuesta()">
+    </app-alta-encuesta>
+  </div>
+</div>
+} -->

@@ -1,0 +1,101 @@
+.contenedor-formulario
+{
+    width: 85vw;
+    height: 60vh;
+    border-radius: 20px;
+    color: var(--white);
+    background-color: var(--black);
+}
+
+[cols].sc-ion-textarea-md-h:not([auto-grow])
+{
+    width: 75vw;
+}
+
+.contenedor-contenido
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+ion-textarea
+{
+    width: 20vw;
+    height: 30vh;
+    --padding-start: 10px;
+    --padding-end: 10px;
+    font-size: 1.5rem;
+    font-family: 'Montserrat', sans-serif;
+    --padding-bottom: 10px;
+    --padding-top: 10px;
+    --border-radius: 20px;
+    --color: var(--black);
+    --background: var(--white);
+}
+
+.has-focus.ion-valid.sc-ion-textarea-md-h, .ion-touched.ion-invalid.sc-ion-textarea-md-h
+{
+    width: 75vw;
+}
+
+ion-textarea::part(native) {
+    width: 20vw;
+    padding: 10px;
+}
+
+.contenedor-comentario
+{
+    display: flex;
+    text-align: start; 
+   
+}
+
+ion-textarea::part(native)
+{
+    width: 20vw;
+}
+
+.btn-cerrar
+{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding: 5px 5px;
+}
+
+
+.contenedor-modificar-pedido
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.botones
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+ 
+ion-button::part(native)
+{
+    width: 35vw;
+    height: 6vh !important;
+}
+
+ion-button#btn-cancelar::part(native) {
+    background-color: var(--red-bright) !important;
+    color: var(--white) !important;
+  }
+
+ion-button#btn-enviar::part(native) {
+    background-color: var(--green);
+    color: var(--white);
+  }
+

@@ -1,0 +1,116 @@
+<ion-tabs #menuDeNavegacion>
+  <ion-tab-bar slot="bottom">
+
+  <!-- HOME -->
+  <ion-tab-button tab="inicio"  (click)="onClickTabHome()" 
+  >
+    <ion-icon name="home-outline" aria-hidden="true"></ion-icon>
+    Inicio
+  </ion-tab-button>
+
+  <!-- CLIENTES -->
+  @if(this.rolStr === 'dueño' || this.rolStr === 'supervisor' 
+    || (this.rolStr === 'empleado' && this.tipoDeEmpleadoStr === 'maitre'))
+  {
+    <ion-tab-button tab="lista-de-clientes" tab="clientes" (click)="onClickTabClientes()">
+      <ion-icon name="people-circle-outline"></ion-icon>
+      Clientes
+    </ion-tab-button>
+
+    <ion-tab-button  (click)="onClickTabReservas()">
+      <ion-icon name="calendar-outline"></ion-icon>
+      Reservas
+    </ion-tab-button>
+  }
+
+  
+
+  <!-- EMPLEADOS -->
+  @if(this.rolStr === 'dueño' || this.rolStr === 'supervisor')
+  {
+    <ion-tab-button tab="listado-de-empleados" (click)="onClickTabEmpleados()">
+      <ion-icon name="briefcase-outline"></ion-icon>
+      Empleados
+    </ion-tab-button>
+
+    <!-- MESAS -->
+    <ion-tab-button tab="listado-de-mesas"  (click)="onClickTabMesas()">
+      <ion-icon name="grid-outline"></ion-icon>
+      Mesas
+    </ion-tab-button>
+
+    <ion-tab-button tab="listado-de-solicitudes-de-delivery" >
+      <ion-icon name="bag-outline"></ion-icon>
+      Repartos
+    </ion-tab-button>
+  }
+
+    <!-- PEDIDOS -->
+    @if(this.rolStr === 'empleado' && (this.tipoDeEmpleadoStr === 'bartender' 
+    || this.tipoDeEmpleadoStr === 'cocinero') )
+    {
+      <ion-tab-button tab="lista-de-pedidos" (click)="onClickTabPedidos()">
+       
+        <ion-icon name="receipt-outline"></ion-icon>
+        Pedidos
+      </ion-tab-button>
+
+      <ion-tab-button tab="lista-de-deliveries" (click)="onClickTabPedidos()">
+        <ion-icon name="basket-outline"></ion-icon>
+        Pedidos De Repartos
+      </ion-tab-button>
+    }
+
+    <!-- PRODUCTOS -->
+    @if(this.rolStr === 'empleado' 
+    && (
+      this.tipoDeEmpleadoStr === 'bartender'
+      || this.tipoDeEmpleadoStr === 'cocinero'
+    ))
+    {
+      <ion-tab-button tab="listado-de-productos"  (click)="onClickTabProductos()">
+        <ion-icon name="fast-food-outline"></ion-icon>
+        Productos
+      </ion-tab-button>
+    }
+
+
+    <!-- ORDENES (MOZO) -->
+    @if(this.rolStr === 'empleado' && (this.tipoDeEmpleadoStr === 'mozo'))
+    {
+      <ion-tab-button tab="lista-de-ordenes"  (click)="onClickTabOrdenes()">
+        <ion-icon name="documents-outline"></ion-icon>
+        Ordenes
+      </ion-tab-button>
+    }
+
+
+    @if(this.rolStr === 'empleado' && this.tipoDeEmpleadoStr === 'repartidor')
+    {
+      <ion-tab-button tab="listado-de-ordenes-de-delivery"  (click)="onClickTabDelivery()">
+        <ion-icon name="basket-outline"></ion-icon>
+        Repartos a domicilio
+      </ion-tab-button>
+    }
+
+
+
+
+
+
+    <!-- @if(this.rolStr === 'cliente' || this.rolStr === 'anonimo')
+    {
+      <ion-tab-button tab="perfil"  (click)="onClickTabPerfil()">
+          <ion-icon  name="game-controlStrler-outline"></ion-icon>
+          Juegos
+        </ion-tab-button>
+    } -->
+    <!-- PERFIL -->
+    <!-- <ion-tab-button tab="perfil"  (click)="onClickTabPerfil()">
+      <ion-icon  name="person-circle-outline"></ion-icon>
+      Perfil
+    </ion-tab-button> -->
+  </ion-tab-bar>
+
+
+</ion-tabs>

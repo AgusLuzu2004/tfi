@@ -1,0 +1,56 @@
+<div class="card-conteiner" #cardUsuario [ngStyle]="{'background-color':this.backgroundColor}">
+  <app-btn-cerrar (eventoBtnCerrar)="this.onClickCerrar()">
+
+  </app-btn-cerrar>
+
+  <div class="info-usuario">
+      <div class="card-header">
+        
+      </div>
+
+      <div class="card-body">
+          <ul [ngStyle]="{'display':'flex','flex-direction':'column','align-items':'start','justify-content':'start'}">
+              <li>
+         
+              @if(this.qr)
+              {
+                 
+                <li><h6><span>Codigo:</span>{{this.qr.codigo}}</h6></li>
+                 
+              }
+
+              @if(this.qr)
+              {
+                <li>
+                    <h6><span>Tipo:</span>{{this.qr.tipo | tipoQr}}</h6>
+                </li>
+              }
+
+              @if(this.mesaQr)
+              {
+                <li>
+                  <h6><span>Numero De Mesa: </span>{{this.mesaQr.numero}}</h6>
+                </li>
+              }
+
+              @if(this.estadoDeSactisfaccionQr)
+              {
+                <li>
+                  <h6><span>Estado De Satisfaccion: </span>{{this.estadoDeSactisfaccionQr.nombre}}</h6>
+                </li>
+              }
+
+          </ul>
+      </div>
+  </div>
+  <div class="botones">
+    @if(this.btnDescargarQr)
+    {
+      <ion-button id="btn-descargar-qr" class="button-pop-up" (click)="onClickBtnDescargarQr()">Descargar QR
+        </ion-button>
+    }
+
+    <ion-button  id="btn-eliminar" class="button-pop-up" (click)="onClickBtnEliminarQr()">Eliminar</ion-button>
+  </div>
+</div>
+

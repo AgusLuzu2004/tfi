@@ -1,0 +1,60 @@
+<ion-content class="ion-padding">
+  <ion-title>Lista de QR</ion-title>
+  <app-tabla [cabeceras]="this.cabecerasTabla" [listaDeDatos]="this.listaTabla"
+    [listaDeAtributos]="this.listaDeAtributosTabla" [canalTabla]="this.canalTabla"
+    (eventoClickElemento)="this.onClickElemento($event)"
+    (eventoActualizarTabla)="this.onActualizarTabla($event)"
+    (eventoAgregarElemento)="this.onAgregarElemento($event)" 
+    [sizeCabecera]="4"
+    [sizeSmCabecera]="4"
+    [sizeRenglones]="4"
+    [sizeSmRenglones]="4">
+  </app-tabla>
+</ion-content>
+
+@if(this.popUpMostrarQr)
+{
+  <div class="overlay">
+    <div class="popup-container">
+     <app-mostrar-qr (eventoCerrarPopUp)="this.onClickBtnCerrarMesa()" [qr]="this.qrSeleccionada"
+     (eventoDescargarQr)="this.onClickBtnCerrarMesa()" [btnDescargarQr]="true">
+
+     </app-mostrar-qr>
+    </div>
+  </div>
+}
+
+<app-botones-flotantes 
+[btnCrear]="true"
+(crearClick)="this.onClickBtnCrear()"
+>
+
+</app-botones-flotantes>
+
+@if(this.popUpAltaMesa)
+{
+  <div class="overlay">
+    <div class="popup-container">
+    <div class="contenedor-pop-up">
+
+      <div class="contenedor-btn-cerrar">
+        <app-btn-cerrar (eventoBtnCerrar)="onClickCerrarAlta()"></app-btn-cerrar>
+      </div>
+    <div class="contenedor-contenido">
+      <ion-title>Crear QR</ion-title>
+      <app-select [lista]="this.listaSelectQr" 
+      [label]="'Tipo de QR'"
+      (eventoSeleccion)="this.onSeleccionarTipoDeQr($event)" 
+      [estilosIonSelect]="{'width': '85vw'}">
+
+      </app-select>
+
+      <ion-button class="button-pop-up" (click)="this.onClickBtnCrearQr()">
+        Crear QR
+      </ion-button>
+      
+    </div>
+    </div>
+    </div>
+  </div>
+}

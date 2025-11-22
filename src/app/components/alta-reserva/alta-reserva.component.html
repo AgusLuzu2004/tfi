@@ -1,0 +1,47 @@
+<div class="contenedor">
+  <div class="btn-cerrar">
+    <app-btn-cerrar (eventoBtnCerrar)="this.onClickBtnCerrar()">
+
+    </app-btn-cerrar>
+  </div>
+  <ion-title>Crear Reserva</ion-title>
+  <div class="contenido">
+    <form [formGroup]="this.formularioReserva">
+    <ion-label>Seleccionar Fecha</ion-label>
+  <ion-datetime id="picker" 
+  presentation="date-time" 
+  formControlName="fechaHora"
+    
+  
+    hourCycle="h23" 
+    title="Seleccionar hora"
+    [max]="this.maxDate"
+    locale="es-ES"
+    [min]="this.dateTimeMin"></ion-datetime>
+
+    
+
+    <!-- <ion-label>Seleccionar Hora</ion-label>
+    <ion-datetime 
+    
+    id="time-picker"
+    presentation="time"
+
+    hourCycle="h23" 
+ 
+    [min]="this.dateTimeMin"
+    title="Seleccionar hora">
+  </ion-datetime> -->
+
+
+
+    <ion-button id="btn-crear-reserva" (click)="onSubmit()">Crear Reserva</ion-button>
+    </form>
+  </div>
+
+</div>
+
+
+<style>
+  
+  </style>

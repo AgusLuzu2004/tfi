@@ -1,0 +1,199 @@
+
+<!-- 
+@if(this.qrButton)
+{
+  <ion-fab>
+    <ion-fab-list side="end">
+      <ion-fab-button>
+        <ion-icon name="qr-code-outline"></ion-icon>
+      </ion-fab-button>
+   </ion-fab-list>
+  </ion-fab>
+} -->
+
+
+  <ion-fab [slot]="this.fabSlot" [vertical]="this.fabVertical" [horizontal]="this.fabHorizontal">
+
+  @if(this.btnCamara)
+  {
+    <ion-fab-button (click)="this.OnClickBtnCamara()" 
+    id="btnCamara"> 
+      <ion-icon name="camera-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnQr)
+  {
+    <ion-fab-button (click)="this.OnClickBtnQr()" 
+    id="btnQr"> 
+      <ion-icon name="qr-code-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnCrear)
+  {
+    <ion-fab-button (click)="this.OnClickBtnCrear()" 
+    id="btnCrear"> 
+    <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnPedirProducto)
+  {
+    <ion-fab-button (click)="this.OnClickBtnPedirProducto()" id="btnCrearProducto"> 
+    <ion-icon name="bag-add-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnGaleria)
+  {
+    <ion-fab-button (click)="this.OnClickBtnGaleria()" 
+    id="btnGaleria"> 
+      <ion-icon name="image-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnEncuesta)
+  {
+    <ion-fab-button (click)="this.OnClickBtnEncuesta()" 
+    id="btnEncuesta"> 
+      <ion-icon name="clipboard-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnOrden)
+  {
+    <ion-fab-button (click)="this.OnClickBtnOrden()" 
+    id="btnOrden"> 
+      <ion-icon name="document-text-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnAccesoJuegos)
+  {
+    <ion-fab-button (click)="this.OnClickBtnAccesoJuegos()" 
+    id="btnAccesoJuegos"> 
+      <ion-icon name="game-controller-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+
+  @if(this.btnAccesoChat)
+  {
+    <ion-fab-button (click)="this.OnClickBtnAccesoChat()" 
+    id="btnAccesoChat"> 
+      <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnBack)
+  {
+    <ion-fab-button (click)="this.OnClickBtnBack()" 
+    id="btnBack"> 
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnCrearCliente)
+  {
+    <ion-fab-button (click)="this.OnClickBtnCrearCliente()" 
+    id="btn-crear-cliente"> 
+      <ion-icon name="person-add-outline"></ion-icon>
+    </ion-fab-button>
+   
+  }
+
+  @if(this.btnEstadisticas)
+  { 
+    <ion-fab-button (click)="this.OnClickBtnEstadisticas()"
+  id="btn-crear-cliente"> 
+    <ion-icon name="stats-chart-outline"></ion-icon>
+  </ion-fab-button>
+  }
+
+  @if(this.btnListaDeEspera)
+  {
+    <ion-fab-button (click)="this.OnClickBtnListaDeEspera()"
+  id="btn-crear-cliente"> 
+  <ion-icon name="people-outline"></ion-icon>
+  </ion-fab-button>
+  }
+
+  @if(this.btnAccesoMenu)
+  {
+    <ion-fab-button (click)="this.OnClickBtnAccesoMenu()"
+    id="btn-acceso-menu"> 
+    <ion-icon name="fast-food-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnCerrarSesion)
+  {
+    <ion-fab-button (click)="this.cerrarSession()"
+    id="btn-cerrar-session"> 
+    <ion-icon name="log-out-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+
+  @if(this.btnAltaDelivery)
+  {
+    <ion-fab-button (click)="this.onClickBtnDelivery()"
+    id="btn-delivery">
+    <ion-icon name="medkit-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnAltaReserva)
+  {
+    <ion-fab-button (click)="this.onClickBtnAltaReserva()"
+    id="btn-alta-reserva">
+    <ion-icon name="today-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnDescargar)
+  {
+    <ion-fab-button (click)="this.onClickBtnDescargar()"
+    id="btn-descargar">
+    <ion-icon name="arrow-down-circle-outline"></ion-icon>
+    </ion-fab-button>
+  }
+
+  @if(this.btnSolicitud)
+  {
+    <ion-fab-button (click)="this.onClickBtnAccesoSolicitudes()"
+    id="btn-descargar">
+      <ion-icon name="reader-outline"></ion-icon>
+   </ion-fab-button>
+  }
+
+
+  @if(this.btnMostrarPedidoDelivery)
+  {
+    <ion-fab-button (click)="this.onClickBtnMostrarPedidoDelivery()"
+    id="btn-descargar">
+    <ion-icon name="bag-outline"></ion-icon>
+   </ion-fab-button>
+  }
+
+  @if(this.btnMostrarMapa)
+  {
+    <ion-fab-button (click)="this.onClickBtnMostrarMapa()"
+    id="btn-descargar">
+    <ion-icon name="map-outline"></ion-icon>
+   </ion-fab-button>
+  }
+
+
+
+
+
+
+
+
+
+  </ion-fab>
+
+
+<!-- <ion-icon name="qr-code-outline"></ion-icon> -->

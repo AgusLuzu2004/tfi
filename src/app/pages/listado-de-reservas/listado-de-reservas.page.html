@@ -1,0 +1,37 @@
+<ion-content>
+  <ion-title>Reserva</ion-title>
+  
+  <div class="contenedor-tabla">
+    <app-tabla [cabeceras]="this.cabecerasTabla" [listaDeDatos]="this.listaTabla"
+    [listaDeAtributos]="this.listaDeAtributosTabla" [canalTabla]="this.canalTabla"
+    (eventoClickElemento)="this.onClickElemento($event)"
+    (eventoActualizarTabla)="this.onActualizarTabla($event)"
+    (eventoAgregarElemento)="this.onAgregarElemento($event)"
+    [listaDeDatos]="this.listaTabla"
+    [sizeCabecera]="4"
+    [sizeRenglones]="4"
+    [sizeSmCabecera]="3"
+    [sizeSmRenglones]="3"
+    >
+
+  </app-tabla>
+  </div>
+  
+</ion-content>
+
+
+@if(this.popUpMostrarReserva)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostrar-reserva (eventoCerrarPopUp)="this.onClickBtnCerrarMostrarReserva()" 
+      (eventoActualizarReservas)="this.onActualizarTabla($event)" 
+      [reserva]="this.reservaSeleccionada">
+      </app-mostrar-reserva>
+    </div>
+  </div>
+}
+
+
+
+

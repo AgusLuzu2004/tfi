@@ -1,0 +1,69 @@
+
+
+<ion-content #divContenedor>
+  <ion-title>{{this.producto?.nombre | titlecase}}</ion-title>
+  <div class="contenedor">
+    <div class="contenedor-card">
+      <ion-card>
+        <app-carrusel [listaDeFotos]="this.listaDeImages" 
+        [estilos]="{'width':'80vw','height':'50vh'}" 
+        [estilosImg]="{'width':'100%','height':'45vh',
+          'object-fit':'cover'
+        }">
+
+        </app-carrusel>
+      </ion-card>
+    </div>  
+  </div>
+
+  @if(this.frmCantidad)
+  {
+    <div class="frm">
+      <app-input 
+      [label]="'Cantidad'"
+      [icon]="'layers-outline'"
+      [frmControlName]="'cantidad'"
+      [type]="'number'"
+      [frmControlName]="'cantidad'"
+      [frmGrupo]="this.frmGroupPedido"
+      [estilosIonItem]="{'width': '90vw'}"
+      >
+      </app-input>
+    </div>
+  }
+  
+
+  <div class="contenido-producto">
+    <div class="info-producto">
+      <p><span class="label">Precio:</span>{{this.producto?.precio | currency:'USD':'symbol'}}</p>
+      <p><span class="label">Descripción:</span>{{this.producto?.descripcion}}</p>
+      <p><span class="label">Tiempo de estimado entrega:</span>{{this.producto?.tiempoEstimado | number:'1.0-0'}} Min</p>
+    </div>
+  
+    
+  </div>
+  
+
+  <div class="contenedor-botones">
+    @if(this.btnAgregar)
+    {
+      <ion-button class="btn-agregar" (click)="this.onClickBtnAgregar()">Agregar Producto</ion-button>
+    }
+ 
+  </div>
+
+</ion-content>
+
+@if(this.loader)
+{
+  <app-loader>
+
+  </app-loader>
+}
+
+<app-botones-flotantes [btnBack]="true" (backClick)="this.onClickBtnBack()" 
+[fabHorizontal]="'start'" [fabVertical]="'top'" [fabSlot]="'fixed'">
+
+</app-botones-flotantes>
+
+

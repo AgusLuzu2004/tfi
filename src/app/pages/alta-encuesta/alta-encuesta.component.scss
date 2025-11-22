@@ -1,0 +1,224 @@
+ion-radio::part(container) {
+    width: 30px;
+    height: 30px;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 8px;
+    border: 2px solid var(--white);;
+
+  }
+
+ion-title 
+{
+  font-size: 1.8rem;
+  margin: 5px;
+}
+
+.contenedor-de-botones
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contenedor-de-botones ion-button::part(native)
+{
+  width: 85vw;
+  font-size: 0.9rem;
+}
+
+  ion-radio-group
+  {
+    display: flex;
+    flex-direction: column;
+   
+    --background: var(--black);
+    --color: var(--white);
+    max-height: 12vh;
+    overflow: auto;
+    overflow-y: scroll;
+
+
+  }
+
+  ion-item
+  {
+    --background: var(--brown);
+    --color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    border-radius: 20px;
+    height: 6vh;
+  }
+  
+  ion-radio::part(mark) {
+    background: none;
+    transition: none;
+    transform: none;
+    border-radius: 0;
+  }
+  
+  ion-radio.radio-checked::part(container) {
+    background: var(--green);
+    border-color: transparent;
+  }
+  
+  ion-radio.radio-checked::part(mark) {
+    width: 6px;
+    height: 10px;
+  
+    border-width: 0px 2px 2px 0px;
+    border-style: solid;
+    border-color: var(--white);
+  
+    transform: rotate(45deg);
+  }
+
+  .contenedor
+{
+    width: 90vw ;
+    height: 98vh ;
+    padding: 20px;
+    border-radius: 20px;
+    padding: 0.5rem;
+    background-color: var(--black);
+
+}
+
+.contenedor-encuestas
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;     
+    text-align: center;   
+    flex-direction: column;
+
+   
+    padding: 1rem;
+    gap: 5px;
+  
+    
+
+
+}
+
+#btn-crear-encuesta
+{
+
+}
+
+.contenedor-de-select
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.contenedor-encuesta
+{
+  width: 100%;
+  gap: 25px;
+  border-radius: 10px;
+  color: var(--white);
+  background-color: var(--black);
+}
+
+.segment-button-icon
+{
+  display: flex;
+ 
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.segment-button-icon ion-segment-button
+{
+  width: 40vw;
+  height: 15vh;
+  color: var(--white);
+  font-weight: 600;
+  font-family: var(--font-family);
+}
+
+ion-segment-button ion-icon
+{
+  font-size: 2.5rem;
+  
+  color: var(--white);
+}
+
+ion-segment-button 
+{
+  --border-radius: 20px;
+}
+
+ion-segment-button:hover
+{
+  --background: var(--yellow);
+  --color: var(--white);
+}
+
+.contenedor-encuesta {
+  font-size: 0.9rem;     /* achica textos */
+  padding: 10px;     /* menos espacio interno */
+  color: var(--white);
+}
+
+.contenedor-encuesta h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.contenedor-encuesta h5 {
+  font-size: 1.10rem;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.btn-cerrar
+{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;     
+}
+
+ion-button#btn-crear-encuesta::part(native)
+{
+    background: var(--green);
+    color: var(--white);
+    width: 90vw;
+}
+
+ion-button::part(native)
+{
+
+}
+
+
+
+
+h5 
+{
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--black);
+}
+
+.botones
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+

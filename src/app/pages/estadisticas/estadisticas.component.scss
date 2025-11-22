@@ -1,0 +1,122 @@
+
+.control-prev
+{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+
+}
+
+.contenedor-de-graficos
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.contenedor-de-grafico
+{
+  
+    height: 72vh;
+}
+.contenedor-botones-carousel
+{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} 
+
+.contenedor-de-titulo
+{
+    width: 90vw;
+    height: 5vh;
+    padding: 0px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.contenedor-de-titulo h2
+{
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+
+.control-next
+{
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    cursor: pointer;
+    width: 100%;
+}
+
+#carrusel-estadisticas
+{
+    width: 100%;
+    height: 100%;
+}
+
+
+.carousel-control-next-icon,.carousel-control-prev-icon
+{
+    font-size: 5rem;
+   
+}
+
+.carousel-control-next
+{
+    font-size: 5rem;
+   
+}
+
+.carousel-item
+{
+    object-fit: none;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #EFF1F3;
+    border-radius: 20px;
+}
+
+
+.carousel-item img
+{
+    width: 95vw;
+    height: 35vh;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.carousel-inner
+{
+    width: 95vw;
+    height: 85vh;
+}
+ion-icon 
+{
+    font-size: 3.5rem;
+    color: var(--red);
+    
+}
+
+.carousel-control-prev
+{
+    font-size: 3.5rem;
+    color: var(--red);
+}
+
+.contenedor-de-grafico
+{
+    display: flex;
+
+    align-items: center;
+    flex-direction: column;
+}
+

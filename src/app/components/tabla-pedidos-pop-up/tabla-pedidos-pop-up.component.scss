@@ -1,0 +1,27 @@
+.btn-cerrar
+{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding: 5px 5px;
+}
+
+.contenedor-tabla
+{
+    
+    width: 90vw;
+    height: 70vh;
+
+    background-color: var(--black);
+    color: var(--white);
+    border-radius: 20px;
+}
+
+.cuerpo
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}

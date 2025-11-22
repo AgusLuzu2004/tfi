@@ -1,0 +1,30 @@
+
+<div class="container" #divContenedor>
+  <ion-content [fullscreen]="true" class="contenedor">
+
+
+    <app-botones-flotantes [btnBack]="true" (backClick)="this.onClickBtnBack()" 
+    [fabHorizontal]="'start'" [fabVertical]="'top'" [fabSlot]="'fixed'">
+  
+    </app-botones-flotantes>
+    <ion-title>Agregar Cliente</ion-title>
+    <app-registro [btnConfirmarTexto]="'Crear Cliente'" 
+    [estilosIonItem]="{'margin-top': '10px', 'margin-bottom': '10px', 'margin-left': '1px', 'margin-right': '1px', 'width': '90vw'}"
+    (eventoRegistro)="onClickBtnRegistro($event)" [btnQr]="true"
+    [rol]="this.rol">
+  
+    </app-registro>
+
+   
+  
+    
+  </ion-content>
+</div>
+
+
+
+@if(this.loader)
+{
+  <app-loader>
+  </app-loader>
+}

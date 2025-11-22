@@ -1,0 +1,111 @@
+
+<div class="card-conteiner">
+  <app-btn-cerrar (eventoBtnCerrar)="this.onClickCerrar()">
+
+  </app-btn-cerrar>
+
+  <ion-title>Solicitud de Reserva</ion-title>
+
+  <div class="card-body">
+
+    @if(this.solicitudDeReserva)
+    {
+      <div class="contenedor-de-item">
+        <span class="titulo">
+          <h3>Cliente:</h3>
+        </span>
+
+        <span><h4>
+          @if(this.usuario)
+          {
+            {{this.usuario.nombreCompleto | titlecase}}
+          }
+        
+        </h4></span>
+      </div>
+      <div class="contenedor-de-item">
+        <span class="titulo">
+          <h3>Fecha De Envio:</h3>
+        </span>
+      
+        <span><h4>
+          {{this.solicitudDeReserva.fechaDeCreacion | date: 'dd-MM-yyyy'}}
+        </h4></span>
+      </div>
+
+      <div class="contenedor-de-item">
+        <span class="titulo">
+          <h3>Fecha De Reserva:</h3>
+        </span>
+      
+        <span><h4>
+          {{this.solicitudDeReserva.fechaDeReserva | date: 'dd-MM-yyyy'}}
+        </h4></span>
+      </div>
+
+      <div class="contenedor-de-item">
+
+        <span class="titulo">
+          <h3>Horario De Reserva:</h3>
+        </span>
+        <span>
+          <h4>
+          {{this.solicitudDeReserva.horaDeReserva | date: 'HH:mm'}}
+          </h4>
+        </span>
+      </div>
+    }
+   
+  </div>
+
+  <div class="botones">
+
+    <ion-button id="btn-ver-usuario" (click)="this.OnClickVerUsuario()" class="button-pop-up">Ver Usuario</ion-button>
+
+    <ion-button id="btn-asignar-mesa" (click)="this.OnClickAsignarMesa()" class="button-pop-up">Asignar Mesa</ion-button>
+
+    <ion-button id="btn-rechazar" (click)="this.onClickRechazar()" class="button-pop-up">Rechazar</ion-button>
+  </div>
+
+  
+</div>
+
+@if(this.mostrarUsuario)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostar-usuario [usuario]="this.usuario" 
+      (eventoCerrarPopUp)="this.onClickCerrarPopUpUsuario()">
+    
+      </app-mostar-usuario>
+    </div>
+  </div>
+ 
+}
+
+@if(this.mostrarListaDeMesas)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-listado-de-mesas-pop-up [listaDeMesas]="this.listaDeMesas" 
+      (eventoBtnCerrar)="this.onClickBtnCerrarListadoDeMesas()"
+      (eventoAsignarMesa)="this.onClickAsignarMesa($event)"
+      >
+      </app-listado-de-mesas-pop-up>
+    </div>
+  </div>
+}
+
+@if(this.mostrarAltaComentario)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-alta-comentario (cerrarComponenteEvent)="this.onClickBtnCerrarMostrarAltaComentario()"
+      (comentarioInvalidoEvent)="this.onComentarioInvalidoEvent($event)" 
+      (enviarComentarioEvent)="this.onClickBtnEnviarComentario($event)"
+      (eventoCancelar)="this.onClickBtnCerrarMostrarAltaComentario()"
+      [titulo]="'Motivo del Rechazo'" [comentarioControl]="this.comentarioControl">
+      </app-alta-comentario>
+    </div>
+  </div>
+}

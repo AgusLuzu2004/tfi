@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "276301976815",
+    "project_id": "push-noti-93910",
+    "storage_bucket": "push-noti-93910.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276301976815:android:b4b8990f6ef68603f9f71a",
+        "android_client_info": {
+          "package_name": "io.ionic.starter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxuNgw1fv1DIvEB6WS8EQ__N5ho-9loCQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

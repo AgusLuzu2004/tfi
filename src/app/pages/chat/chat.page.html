@@ -1,0 +1,59 @@
+
+<ion-content #divContenedor #scrollContent>
+
+<div class="chat-page">
+  <h1 class="chat-title">Sala de Chat N° {{ chatRoomId }}</h1>
+
+  <div class="chat-content" #scrollContent>
+    <div class="messages-container">
+      @for (mensaje of mensajes$ | async; track $index) {
+        <div class="message-card" [class.sent]="mensaje.idUsuario === usuarioId"
+     [class.received]="mensaje.idUsuario !== usuarioId">
+          <div class="message-header">
+            <span class="sender-name" >{{ mensaje.idUsuario | chatNames: mesaId | async}}</span>
+            <span class="timestamp">{{ mensaje.fecha | date:'short' }}</span>
+          </div>
+          <div class="message-body">
+            {{ mensaje.mensaje }}
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Footer with input -->
+  <div class="chat-footer">
+    <form [formGroup]="frmMensaje" class="frm-contenedor">
+
+      <div class="contenedor-de-text-area">
+          <ion-textarea
+          formControlName="mensaje"
+          placeholder="Escribe un mensaje..."
+          auto-grow="true"
+          rows="1">
+          </ion-textarea>
+      </div>
+     
+     <div>
+      <ion-button id="btn-enviar-menensaje" type="submit" expand="block" class="send-message" (click)="enviarMensaje()">
+        Enviar
+      </ion-button>
+     </div>
+     
+    </form>
+  </div>
+</div>
+
+
+
+@if(this.loader)
+{
+  <app-loader>
+
+  </app-loader>
+}
+
+<app-botones-flotantes [btnBack]="true" (backClick)="this.onClickBtnBack()" 
+[fabHorizontal]="'start'" [fabVertical]="'top'" [fabSlot]="'fixed'">
+
+</app-botones-flotantes>

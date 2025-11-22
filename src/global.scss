@@ -1,0 +1,326 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "leaflet/dist/leaflet.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+:root {
+    --brown: #8d6E63;
+    --red: #E63946;
+    --green: #6A994E;
+    --blue: #0077B6;
+    --white: #FAF9F6;
+    --black: #2C2C2C;
+    --yellow: #F4A261;
+    --red-bright: #F0515B;
+    --green-bright: #5A8E4A;
+    --blue-bright: #005A8E;
+    --yellow-bright: #F4A261;
+    --green-nature: #4CAF50;
+    --red-dark: #8B1E3F;
+   
+    --font-family: 'Montserrat', Arial, sans-serif;
+    --font-light: 300;
+    --font-regular: 400;
+    --font-bold: 700;
+
+    --font-size-title: 1.5rem;
+    --font-size-text: 1.1rem;
+    --font-size-small: 0.8rem;
+}
+
+.title
+{
+    font-size: var(--font-sise-title);
+    font-weight: var(--fuente-bold);
+    font-family: var(--fuente-family);
+   
+}
+
+
+.body 
+{
+    background-color: var(--brown);
+    color: var(--white);
+    font-family: var(--font-family);
+}
+
+h1,h2,h3,h4,h5,h6
+{
+    font-family: var(--font-family);
+}
+
+ion-content::part(scroll) 
+{
+    background: var(--brown);
+    color: var(--white);
+    font-family: var(--font-family);
+}
+
+// ion-app
+// {
+//     margin-top: 50px;
+// }
+
+.popup-container {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -30%);
+   
+    z-index: 1000;
+    color: var(--white);
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(28, 28, 28, 0.7); /* fondo apagado */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999; /* debajo del popup */
+  }
+
+
+  ion-button {
+    --background: var(--yellow);
+    color: #FAF9F6;
+    --border-radius: 36px;
+    font-family: 'Montserrat', sans-serif;
+    margin: 10px;
+    // width: 90vw;
+    height: 7vh;
+    font-size: 0.95rem;
+    
+}
+
+
+  
+ion-menu-button
+{
+    font-size: 2.0rem;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+}
+
+h1,h2,h3,h4,h5,h6
+{
+    font-family: 'Montserrat', sans-serif;
+}
+
+ion-button,ion-input,ion-item,ion-title-card
+{
+    font-family: 'Montserrat', sans-serif;
+}
+
+ion-text
+{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+
+}
+
+ion-button
+{
+    color: var(--white);
+    --font-size: 20px;
+    --font-weight: 400;
+    --box-shadow: 3px 5px rgba(0, 0, 0, 0.1);
+    --border-top: 1px solid rgba(0,0,0,0.1);
+    --overflow: hidden;
+    --border-radius: 20px;
+
+    --padding-bottom : 38px;
+    --padding-top : 38px;
+
+}
+
+ion-header 
+{
+    display: block;
+    position: relative;
+    z-index: 10;
+    --background: #F3C43D;
+	// border: 2px solid #F3C43D;
+    color: #272727 ;
+	border-radius: 5px;
+	
+}
+
+ion-toolbar
+{
+    --background: #F3C43D ;
+    --color: #272727 ;
+   
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+// ion-app
+// {
+//     margin-top: 50px;
+// }
+
+ion-title 
+{
+    font-size: 1.9rem;
+    font-weight: 700;
+    font-family: var(--font-family);
+    color: var(--white);
+    text-align: center;
+    margin: 20px 5px;
+}
+
+.button-native
+{
+    margin: 5px;
+}
+
+ion-button::part(native) {
+    margin: 3px;
+    padding: 12px 38px;
+}
+ion-button::part(native):hover
+{
+    box-shadow: 3px 5px rgba(255, 255, 255, 0.2);
+}
+
+ion-card
+{
+    border-radius: 20px;
+}
+
+ion-title-card
+{
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+
+
+ion-header 
+{
+    
+
+}
+
+ion-menu 
+{
+    margin-top:0px;
+}
+
+
+.title
+{
+    font-family: var(--font-family);
+    font-size: var(--font-sise-title);
+    font-weight: var(--font-bold);
+}
+
+.small
+{
+    font-size: var(--font-size-small);
+}
+
+.popup-swal
+{
+    color: var(--black);
+    border-radius: 30px !important;
+    padding: 10px;
+}
+
+.html-container-swal
+{
+    color: var(--black);
+    font-family: var(--font-family);
+    font-size: 1.2rem;
+    font-weight: 400;
+    // font-weight: var(--font-regular);
+}
+
+
+.button-swal
+{
+    color: var(--negro-texto);
+    font-family: var(--fuente-familia);
+    border-radius:15px!important;
+    font-weight: 600;
+}
+
+.card-conteiner
+{
+    background-color: var(--black);
+    border-radius: 10px;
+    padding: 2rem;
+    color: var(--white);
+}
+
+.btn-cerrar-pop-up
+{
+    display: flex;
+    justify-content: end;
+    align-items: end;
+    align-content: end;
+    cursor: pointer;
+}
+
+
+
+ion-button.button-pop-up::part(native)
+{
+    border-radius: 10px;
+    padding: 10px !important;
+
+    height: 5vh !important;
+    opacity: 1;
+    margin: 10px;
+    border: none;
+    color: var(--black);
+}
+

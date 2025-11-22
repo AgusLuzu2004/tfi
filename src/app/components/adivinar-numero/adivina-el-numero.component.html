@@ -1,0 +1,36 @@
+
+<div class="contenedor-pop-up">
+  <div class="btn-cerrar">
+    <app-btn-cerrar (eventoBtnCerrar)="this.onClickBtnCerrar()">
+    </app-btn-cerrar>
+  </div>
+
+  <ion-title>Adivina el número</ion-title>
+
+  <div class="contenedor-de-juego">
+    <h2>Piensa un número entre 1 y 100</h2>
+
+    <!-- <ion-input type="number" [(ngModel)]="numeroElegido" placeholder="Tu intento"></ion-input> -->
+
+    <app-input
+    [type]="'number'"
+    [frmControlName]="'numeroElegido'"
+    [placeholder]="'Ingresa un numero'"
+    [label]="'Tu intento'"
+    [frmGrupo]="this.frmGroup"
+    [estilosIonItem]="{'width':'85vw'}"
+    [estilosIonInput]="{'width':'100%'}"
+    [estilosFrm]="{'width':'70vw'}"
+   
+    >
+
+    </app-input>
+  
+    <div class="botones">
+      <ion-button class="btn-reiniciar" expand="block" color="medium" (click)="reiniciar()">Reiniciar</ion-button>
+      <ion-button class="btn-verificar" expand="block" (click)="verificar()">Verificar</ion-button>
+    </div>
+    
+  </div>
+</div>
+

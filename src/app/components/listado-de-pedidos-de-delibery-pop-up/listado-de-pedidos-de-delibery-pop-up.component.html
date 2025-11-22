@@ -1,0 +1,61 @@
+<div class="contenedor-tabla">
+
+  <div class="btn-cerrar">
+    <app-btn-cerrar (eventoBtnCerrar)="this.onClickBtnCerrar()">
+
+    </app-btn-cerrar>
+  </div>
+  
+
+  <div class="cuerpo">
+    <ion-title>Lista de Pedidos</ion-title>
+
+    @if(this.listaDeDatosTabla)
+    {
+      <app-tabla [cabeceras]="this.cabecerasTabla"
+      [listaDeDatos]="this.listaDeDatosTabla"
+      [listaDeAtributos]="this.listaDeAtributosTabla"
+      [canalTabla]="this.canalTabla"
+      [sizeCabecera]="4"
+      [sizeRenglones]="4"
+      [sizeSmRenglones]="4"
+      [sizeSmCabecera]="4"
+      (eventoClickElemento)="this.onClickElemento($event)" 
+      (eventoActualizarTabla)="this.onActualizarTabla($event)"
+      [estilosTabla]="
+      {
+        'width': '80vw',
+        'height': '40vh',
+        'max-height': '40vh',
+        'overflow-x': 'hidden',
+        'overflow-y': 'auto',
+        'color': 'var(--brown)'
+      }"
+
+      [estilosRenglones]="
+      {
+        'background': 'var(--brown)',
+        'color': 'var(--brown)'
+      }
+      "
+      > 
+    
+      </app-tabla>
+    }
+  </div>
+ 
+
+
+</div>
+
+
+<!-- @if(this.popUpMostrarPedido)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostrar-pedido (eventoCerrarPopUp)="this.onClickBtnCerrarMostrarPedido()" 
+      [unPedido]="this.pedidoSeleccionado">
+      </app-mostrar-pedido>
+    </div>
+  </div>
+} -->

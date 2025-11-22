@@ -1,0 +1,66 @@
+ion-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.contenedor-de-juego
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.contenedor-pop-up
+{
+  width: 90vw;
+  height: 60vh;
+  border-radius: 20px;
+  padding: 1rem;
+  background-color: var(--black);
+}
+
+.btn-cerrar
+{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;     
+}
+
+
+
+ion-button.btn-verificar::part(native)
+{
+  background: var(--green);
+  color: var(--white);
+}
+
+ion-button.btn-reiniciar::part(native)
+{
+  background: var(--yellow);
+  color: var(--white);
+
+}
+
+ion-button::part(native)
+{
+  width: 85vw ;
+}
+
+.botones
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+}
+

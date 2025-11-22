@@ -1,0 +1,19 @@
+<div [id]="this.idCarrusel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    @for (unaImagen of this.listaDeFotos; track $index) 
+    {
+      <div class="carousel-item" [class.active]="$index == 0 " [ngStyle]="this.estilos" >
+        <img [src]="unaImagen.fotoUrl" class="d-block w-100" alt="..." #carouselItem 
+        [ngStyle]="this.estilosImg">
+      </div>
+    }
+  </div>
+  <button #prevBtn class="carousel-control-prev" type="button" [attr.data-bs-target]="this.attDataBsTarget" data-bs-slide="prev">
+    <ion-icon name="chevron-back-outline"></ion-icon>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button #nextBtn class="carousel-control-next" type="button" [attr.data-bs-target]="this.attDataBsTarget" data-bs-slide="next">
+    <ion-icon name="chevron-forward-outline"></ion-icon>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>

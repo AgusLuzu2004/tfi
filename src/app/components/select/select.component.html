@@ -1,0 +1,21 @@
+
+
+  <ion-select [interface]="this.interface" [multiple]="this.multiple" 
+  [label]="this.label" [placeholder]="placeholder" [labelPlacement]="this.labelPlacement" 
+  [value]="this.valueSeleccionado"
+  (ionChange)="onSeleccionar($event)" 
+  [ngStyle]="this.estilosIonSelect"
+  >
+  
+    @if(this.icon)
+    {
+      <ion-icon slot="start" [name]="this.icon" aria-hidden="true"></ion-icon>
+    }
+     @for (item of lista; track $index) 
+     {
+       <ion-select-option  [value]="item.valor">{{item.nombre}}</ion-select-option>
+     }
+    
+  </ion-select>
+
+

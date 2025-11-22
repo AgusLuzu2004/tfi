@@ -1,0 +1,80 @@
+.contenedor-botones
+{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+ion-button
+{
+    display: flex;
+    --background: var(--blue);
+    color: var(--white);
+    width: 90vw;
+ 
+}
+
+.contenedor-de-producto
+{
+    
+}
+
+ion-button.btn-camara
+{
+    --background: var(--blue);
+    color: var(--white);
+}
+
+ion-button.btn-imagen
+{
+    --background: var(--red);
+    color: var(--white);
+}
+
+ion-modal {
+    --height: 30%;
+    --width: 70%;
+    --border-radius: 16px;
+    --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+  
+  ion-modal::part(backdrop) {
+    background: var(--white);
+    opacity: 1;
+  }
+  
+  ion-modal ion-toolbar {
+    --background: var(--brown);
+    --color: var(--white);
+  }
+
+  ion-modal ion-button::part(native) 
+  {
+    width: 30vw !important;
+    margin: 0;
+    height: 20vh;
+    font-size: 1.3rem;
+  }
+
+  
+ion-button ion-icon
+{
+    font-size: 2.5rem;
+}
+
+ion-button span
+{
+    font-size: 1.1rem;
+}
+
+ion-modal ion-content::part(scroll)
+{
+    padding: 30px;
+}
+
+ion-header ion-icon
+{
+    font-size: 2.6rem;
+    color : var(--red);
+}

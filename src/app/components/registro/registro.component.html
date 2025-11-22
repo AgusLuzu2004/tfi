@@ -1,0 +1,130 @@
+<div class="contenedor-form">
+  <app-input [label]="'Apellidos'"
+    [icon]="'person-outline'"
+    [type]="'text'" 
+    [placeholder]="'Pérez'"
+    [frmControlName]="'apellido'"
+    [frmGrupo]="this.frmRegistro"
+    [estilosIonItem]="this.estilosIonItem">
+  </app-input>
+
+
+  <app-input [label]="'Nombres'"
+    [icon]="'person-outline'"
+    [type]="'text'" 
+    [placeholder]="'Juan Manuel'"
+    [frmControlName]="'nombre'"
+    [frmGrupo]="this.frmRegistro"
+    [estilosIonItem]="this.estilosIonItem">
+  </app-input>
+
+  @if(this.rolstr === "Cliente" || this.rolstr === "Empleado")
+  {
+    <app-input [label]="'Correo electrónico'" 
+    [type]="'text'" 
+    [icon]="'mail-outline'"
+    [placeholder]="'example@gmail.com'"
+    [frmControlName]="'email'"
+    [icon]="'mail-outline'"
+    [autocomplete]="'email'" 
+    [frmGrupo]="this.frmRegistro"
+    [estilosIonItem]="this.estilosIonItem">
+    </app-input>
+  
+    <app-input [label]="'Contraseña'"
+    [icon]="'lock-closed-outline'"
+    [type]="'password'" 
+    [placeholder]="'******'"
+    [frmControlName]="'clave'"
+    [icon]="'lock-closed-outline'"
+    [eyeIcon]="true"
+    [frmGrupo]="this.frmRegistro"
+    [estilosIonItem]="this.estilosIonItem">
+    </app-input>
+  }
+
+  @if(this.rolstr === "Cliente" )
+  {
+    <app-input [label]="'Repetir contraseña'"
+    [icon]="'lock-closed-outline'"
+    [type]="'password'" 
+    [placeholder]="'******'"
+    [frmControlName]="'repetirClave'" 
+    [icon]="'lock-closed-outline'"
+    [eyeIcon]="true"
+    [frmGrupo]="this.frmRegistro"
+    [estilosIonItem]="this.estilosIonItem">
+    </app-input>
+  }
+
+
+  @if(this.rolstr === "Cliente" || this.rolstr === "Empleado")
+  {
+    <app-input [label]="'CUIL'"
+    [icon]="'id-card-outline'"
+    [type]="'text'" 
+    [placeholder]="'20123456789'"
+    [frmControlName]="'cuil'"
+    [frmGrupo]="this.frmRegistro"
+    [estilosIonItem]="this.estilosIonItem">
+    </app-input>
+
+    <app-input [label]="'DNI'"
+      [icon]="'card-outline'"
+      [type]="'text'" 
+      [placeholder]="'12345678'"
+      [frmControlName]="'dni'"
+      [frmGrupo]="this.frmRegistro"
+      [estilosIonItem]="this.estilosIonItem">
+    </app-input>
+  }
+  
+   
+
+  @if(this.rolstr === "Empleado")
+  {
+    <form action="" [formGroup]="this.frmRegistro">
+      <app-select [label]="'Tipo de empleado'"
+      [lista]="this.listaDeTiposDeEmpleadosStr" [frmControlName]="'idDeTipo'" 
+      (eventoSeleccion)="this.onSeleccionarTipoDeEmpleado($event)">
+      </app-select>
+    </form>
+  }
+
+  
+    <ion-button class="btn-foto" expand="block" (click)="btnAniadirFotoDeCamaraClick()">
+      <ion-icon name="camera-outline"></ion-icon>
+      Agregar foto de perfil
+    </ion-button>
+  
+  
+
+  <!-- <ion-button class="btn-completar-datos" expand="block" (click)="onClickBtnCompletarDatos()">
+    <ion-icon name="clipboard-outline"></ion-icon>
+    Completar datos
+  </ion-button> -->
+
+</div>
+
+<div class="contenedor">
+  <ion-button [ngStyle]="this.estilosBtnConfirmar" (click)="onBtnRegistroClick()">
+   
+    {{this.btnConfirmarTexto}}
+   </ion-button>
+</div>
+
+@if(this.btnQr)
+{
+  <app-botones-flotantes 
+  [btnQr]="true"
+  (qrClick)="this.btnQrClick()" >
+  
+  </app-botones-flotantes>
+}
+
+
+
+
+
+
+

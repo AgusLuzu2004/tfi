@@ -1,0 +1,89 @@
+
+
+<ion-content [fullscreen]="true">
+
+  <ion-title>Lista de Espera</ion-title>
+  @if(this.listaDeEsperaTabla)
+  {
+    <app-tabla [cabeceras]="this.cabecerasTabla"
+    [listaDeDatos]="this.listaDeEsperaTabla"
+    [listaDeAtributos]="this.listaDeAtributosTabla"
+    [canalTabla]="this.canalTabla"
+    
+    (eventoClickElemento)="this.onClickElemento($event)" 
+    (eventoActualizarTabla)="this.onActualizarTablaDeEspera($event)"
+    >
+  
+    </app-tabla>
+  }
+</ion-content>
+
+<app-botones-flotantes
+[btnCrear]="this.btnCrear"
+(crearClick)="this.onClickBtnCrear()"
+>
+
+</app-botones-flotantes>
+
+
+
+@if(this.popUpMostrarUsuario)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostar-usuario [btnAsignarMesa]="mostrarBotonAsignarMesa"
+      (eventoCerrarPopUp)="this.onClickCerrarUsuario()"
+      (eventoAsignarMesa)="this.onClickBtnAsignarMesa($event)"
+      (eventoActualizar)="this.onActualizarTablaDeEspera($event)"
+
+       [usuario]="this.usuarioSeleccionado">
+      </app-mostar-usuario>
+    </div>
+    </div>
+}
+
+@if(this.popUpListaDeMesas)
+{
+  <div class="overlay">
+    <div id="div-lista-de-mesas" class="popup-container">
+
+      
+      <div class="boton-cerrar">
+        <app-btn-cerrar (eventoBtnCerrar)="this.onClickBtnCerrarListaDeMesa()">
+
+        </app-btn-cerrar>
+      </div>
+      
+      <ion-title>Mesas Disponibles</ion-title>
+      <div class="contenedor-tabla-mesa">
+        <app-tabla [cabeceras]="this.cabeceraMesas"
+        [listaDeAtributos]="this.listaDeAtributosTablaMesa"
+        [listaDeDatos]="this.listaDeMesasTabla"
+        [canalTabla]="this.canalTablaMesa"
+        [estilosTabla]="{'width':'85vw','max-width':'85vw','max-height':'60vh',
+          'height':'60vh'
+        }"
+        (eventoActualizarTabla)="this.onActualizarTablaMesa($event)"
+        (eventoClickElemento)="this.onClickElementoMesa($event)"
+        >
+        </app-tabla>
+      </div>
+     
+    </div>
+  </div>
+}
+
+@if(this.popUpMostrarMesa)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostar-mesa [mesa]="this.mesaSeleccionada"
+      (eventoCerrarPopUp)="this.onClickBtnCerrarMostrarMesa()" 
+      [btnAsignarMesa]="mostrarBotonAsignarMesa" 
+      (eventoAsignarMesa)="this.OnClickConfirmarAsignarcionDeMesa($event)"
+      >
+
+      </app-mostar-mesa>
+    </div>
+  </div>
+}

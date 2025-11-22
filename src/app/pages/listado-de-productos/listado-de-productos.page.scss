@@ -1,0 +1,156 @@
+.contenedor-de-productos
+{
+   
+}
+/* Hace que las slides se muevan verticalmente */
+.contenedor {
+   
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.opciones
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px;
+}
+
+ion-title
+{
+    margin: 5px !important;
+}
+
+.botones-carousel
+{
+    cursor: pointer;
+}
+  
+  #carouselVertical .carousel-item {
+    transition: transform 0.6s ease-in-out;
+  }
+
+  .carousel-controls
+  {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  #carouselVertical .carousel-item-next,
+  #carouselVertical .carousel-item-start 
+  {
+    transform: translateY(100%);
+    background-color: aqua;
+  }
+  
+  #carouselVertical .carousel-item-prev,
+  #carouselVertical .carousel-item-end {
+    transform: translateY(-100%);
+    background-color: aqua;
+  }
+  
+  /* Reemplazamos el slide horizontal por vertical */
+  #carouselVertical .carousel-inner .active.carousel-item-start,
+  #carouselVertical .carousel-inner .active.carousel-item-prev {
+    transform: translateY(0);
+    background-color: aqua;
+  }
+
+  ion-icon
+  {
+    font-size: 3.5rem;
+    color: var(--black);
+  }
+
+  .loader {
+    width: 24px;  /* antes 12px */
+    height: 24px; /* antes 12px */
+    border-radius: 50%;
+    display: block;
+    margin: 40px auto;
+    position: relative;
+    color: var(--yellow);
+    box-sizing: border-box;
+    animation: animloader 1s linear infinite alternate;
+  }
+  
+  @keyframes animloader {
+    0% {
+      box-shadow: -76px -24px, -28px 0, 28px 0, 76px 0;
+    }
+    33% {
+      box-shadow: -76px 0px, -28px -24px, 28px 0, 76px 0;
+    }
+    66% {
+      box-shadow: -76px 0px, -28px 0, 28px -24px, 76px 0;
+    }
+    100% {
+      box-shadow: -76px 0, -28px 0, 28px 0, 76px -24px;
+    }
+  }
+
+  .contenedor-loader
+  {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    margin: 150px 20px;
+  }
+
+  ion-text
+  {
+    font-size: 2.5rem;
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  ion-icon.botones-carousel  {     /* tamaño inicial */
+    transition: all 0.5s ease; /* transición suave */
+    cursor: pointer;
+  }
+  
+  ion-icon.botones-carousel .activo {         /* cambia color */
+    transform: rotate(20deg);  /* ejemplo de rotación */
+  }
+
+  .botones-carousel ion-icon {
+
+
+    cursor: pointer;
+    transition: all 0.5s ease;
+  }
+  
+  .botones-carousel ion-icon:active {
+    animation: pulse 0.6s forwards;
+  }
+
+  .contenedor-de-producto {
+    display: flex;             /* para mantener el layout */
+    transition: transform 0.5s ease-in-out; /* transición suave al mover */
+    /* opcional: altura fija para el contenedor del producto */
+
+    overflow: hidden;
+  }
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      color: #4A4A4A;
+    }
+    50% {
+      transform: scale(1.4);
+      color: #FF3D00;
+    }
+    100% {
+      transform: scale(1);
+      color: #4A4A4A;
+    }
+  }

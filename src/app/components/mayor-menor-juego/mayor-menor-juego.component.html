@@ -1,0 +1,35 @@
+<div class="contenedor-pop-up">
+  <div class="btn-cerrar">
+    <app-btn-cerrar (eventoBtnCerrar)="onClickBtnCerrar()"></app-btn-cerrar>
+  </div>
+
+  <div class="contenedor-titulo">
+    <ion-title>Mayor o Menor</ion-title>
+  </div>
+
+  <div class="contenedor-de-juego">
+    <div class="contenedor-numeros">
+      <div class="numero-actual">
+        <h2>Actual</h2>
+        <div class="numero-caja">{{ numeroActual || '-' }}</div>
+      </div>
+
+      <div class="numero-nuevo">
+        <h2>Nuevo</h2>
+        <div class="numero-caja">{{ numeroNuevo ?? '-' }}</div>
+      </div>
+    </div>
+    <h2>Cantidad de Aciertos: {{ this.cantidadDeAciertos }}</h2>
+
+    <div class="contenedor-de-opciones">
+      @for (opcion of opciones; track $index) {
+      <ion-button
+        (click)="onClickOpcion(opcion.nombre)"
+        [ngStyle]="{'--background': opcion.color}"
+      >
+        {{ opcion.nombre }}
+      </ion-button>
+      }
+    </div>
+  </div>
+</div>

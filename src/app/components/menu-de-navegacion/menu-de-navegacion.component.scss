@@ -1,0 +1,79 @@
+.example-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+
+
+
+  ion-tab-bar {
+    --background: var(--black); /* fondo de la barra */
+    height: 20vw;
+    // display: none;
+    
+    ion-tab-button {
+      --color: var(--white); /* color por defecto (ícono + texto) */
+      --color-selected: var(--yellow); /* color de los botones seleccionados */
+      --color-focused: var(--yellow); /* color de los botones seleccionados */
+      --background-focused: var(--yellow);
+
+      &.tab-selected {
+        --color: var(--yellow);     /* icono + texto activos */
+        --background: var(--black); /* mantiene fondo oscuro */
+
+
+
+       }
+
+
+    }
+  }
+
+  ion-tab-bar ion-Icon
+  {
+    font-size: 2.1rem;
+    font-weight: 700;
+
+  }
+
+  ion-tab-button::part(native)
+  {
+    --color-selected: var(--yellow);
+  }
+
+
+
+  ion-tab-bar ion-tab-button
+  {
+
+    font-weight: 600;
+    font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+
+  ion-tab-bar ion-tab-button:hover
+  {
+    --color: var(--yellow);
+  }
+
+  ion-tab-bar ion-tab-button.tab-selected
+  {
+    --color: var(--yellow);
+
+  }
+
+  .active
+  {
+    --color: var(--yellow);
+    --background : var(--yellow);
+  }
+
+  ion-tab-button::part(icon)
+  {
+    --color-selected: var(--yellow);
+  }
+
+

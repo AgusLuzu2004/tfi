@@ -1,0 +1,42 @@
+<div  #divContenedor>
+  <ion-content >
+ 
+      <ion-title>Registrarse</ion-title>
+   
+
+    <app-registro [btnConfirmarTexto]="'Crear Cuenta'" [rol]="this.rol" [btnQr]="true"
+    (eventoRegistro)="onClickBtnRegistro($event)"
+    (eventoAgregarFoto)="this.onSeAgregarFoto()"
+    [estilosIonItem]="{ 'margin-top': '5px', 'margin-bottom': '5px', 'margin-left': '1px', 'margin-right': '1px', 'width': '90vw' }"
+    [estilosBtnConfirmar]="{'color':'#FAF9F6','font-size':'0.95rem'}">
+    </app-registro>
+
+    <ion-button expand="block"  (click)="onBtnEntrarComoAnonimo()">
+        Entrar como anónimo
+    </ion-button>
+
+    <div class="container-iniciar-sesion">
+      <ion-text>¿Ya tienes cuenta? 
+        <a class="btn-iniciar-sesion" (click)="onClickBtnIniciarSesion()">Inicia Sesión</a>
+      </ion-text>
+    </div>
+
+
+  </ion-content>
+</div>
+
+@if(this.loader)
+{
+  <app-loader></app-loader>
+}
+
+@if(this.popUpAltaAnonimo)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-alta-anonimo (eventoCerrar)="this.onClickCerrarAltaAnonimo()" 
+      (eventoRegistro)="this.onAltaAnonimo($event)">
+      </app-alta-anonimo>
+    </div>
+  </div>
+}

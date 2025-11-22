@@ -1,0 +1,80 @@
+<ion-content>
+  <ion-title>Encuesta</ion-title>
+  <div class="contenedor-encuestas">
+
+    <div class="contenedor-encuesta">
+      <h3>Atención del personal</h3>
+      <h5><span>¿Cómo calificarías la atención recibida el mozo?</span></h5>
+
+      <div class="contenedor-de-select">
+        <app-select [lista]="this.nivelesDeSatisfaccion" (eventoSeleccion)="onSelectSelect($event)" 
+        [estilosIonSelect]="{'width':'85vw'}">
+    
+        </app-select>
+      </div>
+      
+    </div>
+  
+    <div class="contenedor-encuesta">
+      <h3>Calidad de la comida</h3>
+      <h5><span>¿Qué tan satisfecho estás con el sabor y la calidad de los platos?</span></h5>
+      
+      <div class="contenedor-de-botones" #contenedorDeBotones>
+        @for (unBoton of this.nivelesDeSatisfaccionConColores; track $index) 
+        {
+          <ion-button class="boton-satisfaccion" [ngStyle]="{'--background':unBoton.color}"
+           [attr.data-valor]="unBoton.valor"
+          (click)="this.botonDeSatisfaccionClick($event,unBoton.valor)" >
+            {{unBoton.nombre}}
+          </ion-button>
+        }
+      </div>
+     
+    </div> 
+  
+    <div class="contenedor-encuesta">
+      <h3>Ambiente del restaurante</h3>
+      <h5><span>¿Qué te pareció el ambiente, limpieza y comodidad del lugar?</span></h5>
+      <ion-segment class="segment-button-icon" #segmentButtonsIcon>
+        @for (unNivelDeSatisfaccion of this.nivelesDeSatisfaccionConIconos; track $index) {
+          
+            <ion-segment-button [attr.data-valor]="unNivelDeSatisfaccion.valor"  (click)="onClickSegmentButton($event,unNivelDeSatisfaccion.valor)">
+              <ion-icon [name]="unNivelDeSatisfaccion.icono"></ion-icon>
+              <ion-label>{{ unNivelDeSatisfaccion.nombre}}</ion-label>
+            </ion-segment-button>
+          }
+        </ion-segment>
+    </div> 
+
+    <!-- <div class="contenedor-encuesta">
+      <h3>Tiempo de espera</h3>
+      <h5><span>¿Qué tan satisfecho estás con el tiempo de entrega de tu pedido?</span></h5>
+      <div>
+        @for (unNivelDeSatisfaccion of this.nivelesDeSatisfaccionConImagenes; track $index) {
+          
+          <ion-card>
+            <img [alt]="unNivelDeSatisfaccion.nombre" [src]="unNivelDeSatisfaccion.img" />
+            <ion-card-content>
+              <ion-card-title>{{unNivelDeSatisfaccion.nombre}}</ion-card-title>
+            </ion-card-content>
+          </ion-card>
+        }
+      </div> 
+      </div> -->
+      
+    
+  </div>
+
+  <div class="botones">
+    <ion-button (click)="onClickBtnCrear()" id="btn-crear-encuesta">
+      Crear Encuesta
+    </ion-button>
+  </div>
+</ion-content>
+
+<app-botones-flotantes [btnBack]="true" (backClick)="this.onClickBtnBack()" 
+[fabHorizontal]="'start'" [fabVertical]="'top'" [fabSlot]="'fixed'">
+
+</app-botones-flotantes>
+ 
+

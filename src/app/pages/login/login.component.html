@@ -1,0 +1,56 @@
+<div  #divContenedor>
+  <ion-content>
+      <ion-title>Iniciar Sesión</ion-title>
+    <div class="login-container">
+
+        <app-input [label]="'Correo electrónico'"
+      [type]="'text'"
+      [icon]="'mail-outline'"
+      [placeholder]="'example@gmail.com'"
+      [frmControlName]="'email'"
+      [icon]="'mail-outline'"
+      [autocomplete]="'email'"
+      [frmGrupo]="this.loginForm">
+      </app-input>
+
+    <app-input [label]="'Contraseña'"
+    [icon]="'lock-closed-outline'"
+    [type]="'password'"
+    [placeholder]="'******'"
+    [frmControlName]="'clave'"
+    [icon]="'lock-closed-outline'"
+    [eyeIcon]="true"
+    [frmGrupo]="this.loginForm">
+    </app-input>
+
+        <div class="quick-access-buttons">
+          @for (unPerfil of perfiles; track $index)
+          {
+            <ion-card (click)="onSeleccionarRol(unPerfil.rol)">
+              <ion-card-content class="card-content">
+                <img [src]="unPerfil.imagen" alt="">
+                <ion-card-title>{{unPerfil.rol}}</ion-card-title>
+              </ion-card-content>
+            </ion-card>
+          }
+        </div>
+        <!-- <ion-button id="btn-login-instagram" (click)="loginGoogle()">Ingresar con Google</ion-button> -->
+        <ion-button class="submit-button" expand="block" type="submit"
+        (click)="onBtnLogin()"
+        >
+          Ingresar
+        </ion-button>
+        <div class="container-register">
+          <ion-text>No tienes cuenta?
+            <a class="btn-register" (click)="onClickBtnRegistro()">Registrate</a>
+          </ion-text>
+
+        </div>
+
+    </div>
+  </ion-content>
+</div>
+@if(this.loader)
+{
+  <app-loader></app-loader>
+}

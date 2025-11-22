@@ -1,0 +1,42 @@
+
+<div id="div-lista-de-mesas" class="card-conteiner">
+
+  
+  <div class="boton-cerrar">
+    <app-btn-cerrar (eventoBtnCerrar)="this.onClickCerrar()">
+
+    </app-btn-cerrar>
+  </div>
+  
+  <ion-title>Mesas Disponibles</ion-title>
+  <div class="contenedor-tabla-mesa">
+    <app-tabla [cabeceras]="this.cabeceraMesas"
+    [listaDeAtributos]="this.listaDeAtributosTablaMesa"
+    [listaDeDatos]="this.listaDeMesasTabla"
+    [canalTabla]="this.canalTablaMesa"
+    [estilosTabla]="{'width':'85vw','max-width':'85vw','max-height':'60vh',
+      'height':'60vh'
+    }"
+    (eventoActualizarTabla)="this.onActualizarTablaMesa($event)"
+    (eventoClickElemento)="this.onClickElementoMesa($event)"
+    >
+    </app-tabla>
+  </div>
+  
+</div>
+
+
+
+@if(this.popUpMostrarMesa)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostar-mesa [mesa]="this.mesaSeleccionada"
+      (eventoCerrarPopUp)="this.onClickBtnCerrarMostrarMesa()" 
+      [btnAsignarMesa]="true" 
+      (eventoAsignarMesa)="this.onAsignarMesa($event)"
+      >
+      </app-mostar-mesa>
+    </div>
+  </div>
+}

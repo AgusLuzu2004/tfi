@@ -1,0 +1,61 @@
+.contenedor
+{
+    width: 90vw ;
+    height: 55vh ;
+    padding: 20px;
+    border-radius: 20px;
+    padding: 1rem;
+    background-color: var(--black);
+}
+
+.contenido
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;     
+    text-align: center;   
+}
+
+.btn-cerrar
+{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;     
+}
+
+ion-button#btn-marcar-como-entregado::part(native)
+{
+    background: var(--green);
+    color: var(--white);
+}
+
+
+
+
+
+h5 
+{
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--black);
+}
+
+.contenedor-de-botones
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+
+ion-button#btn-juego::part(native)
+{
+    width: 80vw !important;
+    height: 8vh !important;
+}
+
+
+

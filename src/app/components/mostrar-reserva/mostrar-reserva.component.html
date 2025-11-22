@@ -1,0 +1,77 @@
+<div class="card-conteiner">
+  <app-btn-cerrar (eventoBtnCerrar)="this.onClickBtnCerrar()">
+
+  </app-btn-cerrar>
+
+  <div class="info">
+    <ion-title>Reserva</ion-title>
+
+    <div class="card-body">
+      <ul [ngStyle]="{'display':'flex','flex-direction':'column','align-items':'center','justify-content':'center'}">
+        <li>
+          <h6><span>Nombre Completo:</span>{{this.usuario?.nombreCompleto | titlecase}}</h6>
+        </li>
+
+        <li>
+          <h6><span>Fecha De Reserva:</span>{{this.reserva?.fecha | date: 'dd-MM-yyyy'}}</h6>
+        </li>
+
+        <li>
+          <h6><span>Hora De Reserva:</span>{{this.reserva?.hora | date: 'HH:mm'}}</h6>
+        </li>
+
+        <li>
+          <h6><span>Nro De Mesa:</span>{{this.mesa?.numero}}</h6>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <div class="botones">
+
+    <ion-button id="btn-ver-usuario" class="button-pop-up" (click)="onClickBtnVerUsuario()">Ver Usuario
+    </ion-button>
+
+
+    <ion-button id="btn-ver-mesa" class="button-pop-up" (click)="onClickBtnVerMesa()">Ver Mesa
+    </ion-button>
+
+
+    <!-- @if(this.btnMarcarComoCompletado)
+    {
+      <ion-button id="btn-activar" class="button-pop-up" (click)="onClickBtnMarcarCompletado()">Marcar como completado
+      </ion-button>
+    }
+
+    @if(this.btnCancelar)
+    {
+      <ion-button id="btn-activar" class="button-pop-up" (click)="onClickBtnCancelar()">Cancelar Reserva
+      </ion-button>
+    } -->
+  </div>
+</div>
+
+
+@if(this.popUpMostrarUsuario)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostar-usuario [usuario]="this.usuario" 
+      (eventoCerrarPopUp)="this.onClickCerrarPopUpUsuario()">
+    
+      </app-mostar-usuario>
+    </div>
+  </div>
+}
+
+@if(this.popUpMostrarMesa)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-mostar-mesa [mesa]="this.mesa" 
+      (eventoCerrarPopUp)="this.onClickBtnCerrarMostrarMesa()">
+      </app-mostar-mesa>
+    </div>
+  </div>
+}

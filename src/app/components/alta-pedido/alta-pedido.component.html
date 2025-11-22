@@ -1,0 +1,31 @@
+<div class="contenedor-pedido">
+
+  <div class="btn-cerrar">
+    <app-btn-cerrar (eventoBtnCerrar)="this.onClickBtnCerrar()">
+    </app-btn-cerrar>
+  </div>
+  
+  <div class="contenedor-modificar-pedido">
+    <ion-title>Modificar Pedido</ion-title>
+
+    <app-input 
+    [label]="'Cantidad'"
+    [icon]="'layers-outline'"
+    [frmControlName]="'cantidad'"
+    [type]="'number'"
+    [frmGrupo]="this.frmGroupPedido"
+    [estilosIonItem]="{'width':'90vw'}"
+    [estilosIonInput]="{'width':'20vw'}"
+    >
+    </app-input>
+  </div>
+
+ 
+  <div class="botones">
+   <ion-button class="button-pop-up" (click)="this.onClickBtnAgregar()">
+    Agregar Producto
+   </ion-button>
+  </div>
+
+
+</div>

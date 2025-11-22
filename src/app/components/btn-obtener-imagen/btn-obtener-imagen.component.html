@@ -1,0 +1,33 @@
+
+<ion-button id="open-modal"  (click)="onAbrirModal()" expand="block">
+  <ion-icon name="camera-outline"></ion-icon>
+  {{ this.mensaje}}
+</ion-button>
+
+
+<ion-modal id="example-modal" #modal trigger="open-modal">
+  <ng-template>
+    <!-- <ion-header>
+      <ion-toolbar>
+        <ion-icon slot="end" name="close-outline" (click)="OnClickCancel()">
+        </ion-icon>
+      </ion-toolbar>
+    </ion-header> -->
+    <ion-content>
+      <div class="contenedor-botones">
+        <ion-button class="btn-camara" (click)="this.OnClickBtnCamara()">
+          <div style="display: flex; flex-direction: column; align-items: center;">
+            <ion-icon name="camera-outline"></ion-icon>
+            <span>Camara</span>
+          </div>
+        </ion-button>
+        <ion-button class="btn-imagen" (click)="this.OnClickBtnGaleria()">
+          <div style="display: flex; flex-direction: column; align-items: center;">
+            <ion-icon name="image-outline"></ion-icon>
+            <span>Galeria</span>
+          </div>
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

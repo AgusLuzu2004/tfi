@@ -1,0 +1,100 @@
+
+<ion-content >
+  <ion-title>Estadísticas</ion-title>
+
+  <div class="contenedor-de-graficos">
+
+    @if(this.listaDeDatosDeGraficoDeTorta)
+    {
+      <div class="contenedor-de-grafico">
+        <div class="contenedor-de-titulo">  
+          <h2>{{this.preguntaDeGraficoDeTorta | titlecase}}</h2>
+        </div>
+        <app-grafico-torta [btnDescargar]="false" 
+        [data]="this.listaDeDatosDeGraficoDeTorta"
+        [labelsListNames]="this.labelsListNames"
+        [colores]="['#6A994E','#F4A261','#F0515B','#0077B6']"
+        ></app-grafico-torta>
+      </div>
+    }
+    
+  
+    @if(this.listaDeDatosDeGraficoDeBarra)
+    {
+      <div class="contenedor-de-grafico">
+
+        <div class="contenedor-de-titulo">
+          <h2>{{this.preguntaDeGraficoDeBarra | titlecase}}</h2>
+        </div>
+        <app-grafico-barra 
+        [mensaje]="'Encuestas'"
+        [data]="this.listaDeDatosDeGraficoDeBarra"
+        [lista]="this.labelsListNames"
+        [colores]="['#6A994E','#F4A261','#F0515B','#0077B6']">
+        </app-grafico-barra>
+      </div>
+    }
+
+    @if(this.listaDeDatosDeGraficoDeLinea)
+    {
+      <div class="contenedor-de-grafico">
+        <div class="contenedor-de-titulo">
+          <h2>{{this.preguntaDeLinea | titlecase}}</h2>
+        </div>
+        <app-grafico-linea 
+        [mensaje]="'Encuestas'"
+        [data]="this.listaDeDatosDeGraficoDeLinea"
+        [labelsListNames]="this.labelsListNames"
+        [colores]="['#0077B6','#6A994E','#F4A261','#F0515B']" 
+        [fuente]="'Montserrat'" [fontSize]="15">
+        </app-grafico-linea>
+      </div>
+    }
+
+  </div>
+
+
+  
+
+</ion-content>
+
+<app-botones-flotantes [btnBack]="true" (backClick)="this.onClickBtnBack()" 
+[fabHorizontal]="'start'" [fabVertical]="'top'" [fabSlot]="'fixed'">
+
+</app-botones-flotantes>
+ 
+<!-- --brown: #8d6E63;
+--red: #E63946;
+--green: #6A994E;
+--blue: #0077B6;
+--white: #FAF9F6;
+--black: #2C2C2C;
+--yellow: #F4A261;
+--red-bright: #F0515B;
+--green-bright: #5A8E4A;
+--blue-bright: #005A8E;
+--yellow-bright: #F4A261;
+--green-nature: #4CAF50;
+--red-dark: #8B1E3F; -->
+
+<!-- <div id="carrusel-estadisticas" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    
+      <div class="carousel-item" >
+        <app-grafico-torta [btnDescargar]="false" 
+        [data]="this.listaDeEstadisticas"
+        [labelsListNames]="this.labelsListNames"
+        [colores]="['#6A994E','#F4A261','#F0515B','#0077B6']"
+        ></app-grafico-torta>
+      </div>
+    
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carrusel-estadisticas" data-bs-slide="prev">
+    <ion-icon name="chevron-back-outline"></ion-icon>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carrusel-estadisticas" data-bs-slide="next">
+    <ion-icon name="chevron-forward-outline"></ion-icon>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div> -->

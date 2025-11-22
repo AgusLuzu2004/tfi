@@ -1,0 +1,23 @@
+<form action="" [formGroup]="this.frmGrupo" class="form" [ngStyle]="this.estilosFrm">
+
+  <ion-item class="custom-input" 
+  [ngStyle]="this.estilosIonItem">
+    @if(this.icon)
+    {
+      <ion-icon [name]="this.icon" slot="start"></ion-icon>
+    }
+
+    <ion-input  label-placement="floating"
+    [type]="this.type" 
+    [formControlName]="this.frmControlName"
+    [autocomplete]="this.autocomplete"
+    [label]="this.label"
+    [ngStyle]="this.estilosIonInput"
+    >
+  </ion-input>
+  @if(this.eyeIcon)
+  {
+    <ion-icon class="eye-icon" slot="end" [name]="isPasswordVisible ? 'eye-off-outline' : 'eye-outline'" (click)="Mostrar()"></ion-icon>
+  }
+  </ion-item>
+</form>

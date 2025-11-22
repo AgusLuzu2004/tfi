@@ -1,0 +1,41 @@
+.custom-input {
+    --border-color:var(--white);
+    --background: var(--white);
+    --color:var(--black);
+    --border-radius: 30px;
+    --border-style: solid;
+    --border-width: 1px;
+    margin: 10px 12px;
+    .eye-icon {
+        position: relative;
+        cursor: pointer;
+    }
+}
+
+ion-label 
+{
+   color: var(--black);
+   font-family: 'Montserrat', sans-serif;
+   font-size: 1.0rem;
+   font-weight: 400;
+}
+
+ion-input {
+    color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+
+}
+
+ion-item::part(native) {
+    
+    --background: var(--white);
+
+}
+
+ion-icon
+{
+    color: var(--black);
+}
+
+

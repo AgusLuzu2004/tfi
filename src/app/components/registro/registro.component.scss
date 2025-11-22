@@ -1,0 +1,44 @@
+ion-button
+{
+    --background: var(--red);
+
+}
+
+.contenedor-form
+{
+    display: flex;
+    flex-direction: column;
+    margin:5px;
+    align-items: center;
+    margin-bottom: 20px;
+  
+}
+
+ion-button.btn-foto 
+{
+    --background: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+}
+
+ion-button.btn-foto ion-icon
+{
+    font-size: 1.9rem;
+    margin: 5px 10px;
+
+}
+
+ion-button
+{
+    width: 90vw;
+}
+
+.contenedor 
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}

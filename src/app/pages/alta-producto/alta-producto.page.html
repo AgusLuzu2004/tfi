@@ -1,0 +1,79 @@
+
+<ion-content>
+
+  <div class="titulo">
+    <ion-title>Crear Producto</ion-title>
+  </div>
+ 
+  
+  <div class="product-container"> 
+    <app-input [label]="'Nombre'" 
+    [type]="'text'" 
+    [icon]="'cube-outline'"
+    [placeholder]="'Producto'"
+    [frmControlName]="'nombre'"
+    [frmGrupo]="this.productForm" 
+    [estilosIonItem]="this.estilosIonItem">
+    </app-input>
+
+    <app-input [label]="'Descripción'"
+    [icon]="'document-text-outline'"
+    [type]="'text'" 
+    [placeholder]="'Descripción'"
+    [frmControlName]="'descripcion'"
+    [frmGrupo]="this.productForm"
+    [estilosIonItem]="this.estilosIonItem">
+    </app-input>
+
+    <app-input [label]="'Tiempo de Preparación (en minutos)'"
+    [icon]="'time-outline'"
+    [type]="'number'" 
+    [placeholder]="'Tiempo'"
+    [frmControlName]="'tiempo'"
+    [frmGrupo]="this.productForm"
+    [estilosIonItem]="this.estilosIonItem">
+    </app-input>
+
+    <app-input [label]="'Precio'"
+    [icon]="'pricetag-outline'"
+    [type]="'number'" 
+    [placeholder]="'Precio'"
+    [frmControlName]="'precio'"
+    [frmGrupo]="this.productForm"
+    
+    [estilosIonItem]="this.estilosIonItem">
+    </app-input>
+
+  
+    <app-select [label]="'Tipo'"
+    [lista]="this.listaDeTipoStr"  
+    [estilosIonSelect]="{'width': '90vw' ,'height':'8vh'}"
+    (eventoSeleccion)="this.onSeleccionarTipo($event)">
+    </app-select>
+
+    <div>
+      <app-btn-obtener-imagen [mensaje]="'Agregar Imagen'" (eventoBtnCamara)="this.onPedirImagenCamara($event)" 
+      (eventoBtnObtenerImagenGaleria)="this.onPedirImagenGaleria($event)" >
+      </app-btn-obtener-imagen>
+    </div>
+  </div>
+
+  <div class="contenedor-botones">
+    <ion-button class="submit-button" expand="block" type="submit"
+    (click)="onBtnCrear()"
+    >
+      Crear Producto
+    </ion-button>
+  </div>
+    
+    
+</ion-content>
+@if (this.loader)
+{
+  <app-loader></app-loader>
+}
+
+<app-botones-flotantes [btnBack]="true" (backClick)="this.onClickBtnBack()" 
+[fabHorizontal]="'start'" [fabVertical]="'top'" [fabSlot]="'fixed'">
+
+</app-botones-flotantes>

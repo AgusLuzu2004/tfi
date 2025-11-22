@@ -1,0 +1,123 @@
+<div id="contenedor-card" class="card-conteiner" #cardUsuario [ngStyle]="{'background-color':this.backgroundColor}">
+  <app-btn-cerrar (eventoBtnCerrar)="this.onClickCerrar()">
+
+  </app-btn-cerrar>
+
+  <div class="info-usuario">
+      <div class="card-header">
+
+          @if(this.fotoProducto)
+          {
+            <app-carrusel [listaDeFotos]="this.fotoProducto"
+          
+            >
+            </app-carrusel>
+          }
+      </div>
+
+      <div class="card-body">
+          <ul [ngStyle]="{'display':'flex','flex-direction':'column','align-items':'center','justify-content':'center'}">
+              
+              @if(this.producto)
+              {
+                <li>
+                  <h6><span>Producto:</span>{{this.producto.nombre| titlecase}}</h6>
+                </li> 
+              }
+
+              @if(this.mesa)
+              {
+                <li>
+                  <h6><span>Mesa:</span>{{this.mesa.numero}}</h6>
+                </li>
+              }
+
+              @if(this.unPedido)
+              {
+                <li>
+                  <h6><span>Cantidad:</span>{{this.unPedido.cantidad}}</h6>
+                </li>
+              }
+
+              @if(this.unPedido)
+              {
+                <li>
+                  <h6><span>Fecha:</span>{{this.unPedido.fecha | fecha}}</h6>
+                </li>
+              }
+
+              @if(this.unPedido)
+              {
+                <li>
+                  <h6><span>Estado:</span>{{this.unPedido.estado | estadoPedido}}</h6>
+                </li>
+              }
+
+              @if(this.producto)
+              {
+                 
+                <li><h6><span>Tiempo De Preparacion:</span>{{this.producto.tiempoEstimado | number:'1.0-0'}} Min</h6></li>
+                 
+              }
+
+          </ul>
+      </div>
+  </div>
+  <div class="botones">
+
+    @if(this.btnAceptarPedido)
+    {
+      <ion-button id="btn-aceptar-pedido" class="button-pop-up" (click)="onClickBtnAceptarPedido()">Aceptar Pedido
+      </ion-button>
+    }
+
+    @if(this.btnPrepararPedido)
+    {
+      <ion-button id="btn-preapar-pedido" class="button-pop-up" (click)="onClickBtnPrepararPedido()">Preparar Pedido
+      </ion-button>
+    }
+
+    @if(this.btnRechazarPedido)
+    {
+      <ion-button id="btn-rechazar-pedido" class="button-pop-up" (click)="onClickBtnRechazarPedido()">Rechazar Pedido
+      </ion-button>
+    }
+    
+
+    @if(this.btnMarcarParaServir)
+    {
+      <ion-button id="btn-marcar-para-servir" class="button-pop-up" (click)="onClickBtnMarcarParaServir()">
+        Marcar Como Completado
+      </ion-button>
+    }
+    
+
+    @if(this.btnCancelarPedido)
+    {
+      <ion-button id="btn-cancelar-pedido" class="button-pop-up" (click)="onClickBtnCancelarPedido()">Cancelar Pedido
+      </ion-button>
+    }
+
+    @if(this.btnModificarPedido)
+    {
+      <ion-button id="btn-modificar-pedido" class="button-pop-up" (click)="onClickBtnModificarPedido()">
+        Modificar Pedido
+      </ion-button>
+    }
+
+  </div>
+</div>
+
+
+@if(this.popUpModificarPedido)
+{
+  <div class="overlay">
+    <div class="popup-container">
+      <app-alta-pedido (eventoAltaPedido)="this.onModificarPedido($event)" 
+      (eventoCerrar)="this.onClickBtnCerrarMostrarPedido()"
+      
+      >
+      </app-alta-pedido>
+    </div>
+  </div>
+}

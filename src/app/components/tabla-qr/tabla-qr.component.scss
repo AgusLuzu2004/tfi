@@ -1,0 +1,29 @@
+.contenedor-pop-up
+{
+   
+    padding: 1rem;
+    gap: 10px;
+    width: 90vw;
+    height: 38vh;
+    background-color: var(--black);
+    color: var(--white);
+    border-radius: 20px;
+}
+
+ion-button.button-pop-up::part(native)
+{
+    width: 85vw;
+    height: 7vh;
+    background: var(--green);
+    color: var(--white);
+}
+
+
+
+.contenedor-contenido
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}

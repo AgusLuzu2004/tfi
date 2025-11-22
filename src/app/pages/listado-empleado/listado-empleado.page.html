@@ -1,0 +1,31 @@
+
+<ion-content [fullscreen]="true">
+  <ion-title>Listado de Empleados</ion-title>
+  <app-tabla [cabeceras]="this.cabecerasTabla" [listaDeDatos]="this.listaDeEmpleados"
+    [listaDeAtributos]="this.listaDeAtributosTabla" [canalTabla]="this.canalTabla"
+    [listaDeDatos]="this.listaTabla"
+    (eventoClickElemento)="this.onClickElemento($event)"
+    (eventoActualizarTabla)="this.onActualizarTabla($event)"
+    (eventoAgregarElemento)="this.onAgregarElemento($event)">
+
+  </app-tabla>
+
+
+</ion-content>
+
+
+@if(this.popUpMostrarUsuario)
+{
+<div class="overlay">
+  <div class="popup-container">
+    <app-mostar-usuario 
+    (eventoCerrarPopUp)="this.onCerrarAccion()"
+     [usuario]="this.clienteSeleccionado">
+
+    </app-mostar-usuario>
+  </div>
+</div>
+}
+
+<app-botones-flotantes [btnCrear]="true" 
+(crearClick)="onClickBtnCrearEmpleado()"></app-botones-flotantes>

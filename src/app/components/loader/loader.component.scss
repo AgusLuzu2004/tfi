@@ -1,0 +1,100 @@
+.custom-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  
+
+}
+
+.loader-content {
+    background: #2C2C2C;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    
+  }
+
+
+
+  .loader {
+    width: 24px;  /* antes 12px */
+    height: 24px; /* antes 12px */
+    border-radius: 50%;
+    display: block;
+    margin: 40px auto;
+    position: relative;
+    color: var(--yellow);
+    box-sizing: border-box;
+    animation: animloader 1s linear infinite alternate;
+  }
+  
+  @keyframes animloader {
+    0% {
+      box-shadow: -76px -24px, -28px 0, 28px 0, 76px 0;
+    }
+    33% {
+      box-shadow: -76px 0px, -28px -24px, 28px 0, 76px 0;
+    }
+    66% {
+      box-shadow: -76px 0px, -28px 0, 28px -24px, 76px 0;
+    }
+    100% {
+      box-shadow: -76px 0, -28px 0, 28px 0, 76px -24px;
+    }
+  }
+  
+
+
+
+.contenedor-logo
+{
+
+}
+
+
+
+.contenedor-loader
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 30vw;
+  background-color: var(--black);
+  width: 100vw;
+  height: 100vh;
+  flex-direction: column;
+
+}
+
+
+ion-title
+{
+  font-size: 2.5rem;
+    font-weight: 400;
+    font-family: var(--font-family);
+    color: var(--white);
+ 
+}
+
+.contenedor-logo img
+{
+  width: 80vw;        /* tamaño de la imagen */
+  height: 40vh;       /* tamaño de la imagen */
+  border-radius: 50%;  /* lo hace circular */
+  object-fit: cover; 
+}
+
+.contenedor-texto-loader ion-text
+{
+  font-size: 2.2rem;
+  color: var(--yellow);
+}
+
